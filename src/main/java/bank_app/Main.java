@@ -1,9 +1,9 @@
 package bank_app;
 
-
-// This is the main class that will be used to run the bank.
+// This is the main class that will be used to run the bank.java
 public final class Main {
     public static void main(String[] args) {
-        BankController.startBank();
+        BankController bankController = BankController.getInstance();
+        bankController.startBank();
     }
 }
