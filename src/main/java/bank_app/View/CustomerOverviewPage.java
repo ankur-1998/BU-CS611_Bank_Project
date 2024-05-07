@@ -141,8 +141,5 @@ public class CustomerOverviewPage extends ATMPage {
         gbc.gridy = ++row;
         blankLabel = new JLabel("");
         super.add(blankLabel, gbc);
-
-
     }
-    
 }

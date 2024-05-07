@@ -8,5 +8,6 @@ public final class Constants {
     public static final double SAVING_ACCOUNT_INTEREST_RATE = 0.02f;
 
     public static final double LOAN_ACCOUNT_INTEREST_RATE = 0.1f;
+    public static final double LOAN_TO_COLLATERAL_RATIO = 0.5f;
     
 }

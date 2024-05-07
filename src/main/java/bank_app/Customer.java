@@ -5,7 +5,7 @@ import java.io.Serializable;
 
 
 // This class represents a customer of the bank
-public class Customer extends User implements Serializable {
+public class Customer extends User implements Serializable, Loanable {
     int customerId;
     CustomerData customerData;
     CheckingAccount checkingAccount;
@@ -70,5 +70,25 @@ public class Customer extends User implements Serializable {
 
     public void setCollateral(Collateral collateral) {
         this.collateral = collateral;
+    }
+
+    public double getLoanLimit() {
+        return Constants.LOAN_TO_COLLATERAL_RATIO * collateral.getValue();
+    }
+
+    public double getLoanInterestRate() {
+        return Constants.LOAN_ACCOUNT_INTEREST_RATE;
+    }
+
+    public int getLoan(double amount) {
+        if (amount > getLoanLimit()) {
+            return 1;
+        }
+        if (loanAccount != null) {
+            return 2;
+        }
+        LoanAccount loanAccount = new LoanAccount(amount);
+        setLoanAccount(loanAccount);
+        return 0;
     }
 }
