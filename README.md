@@ -17,13 +17,14 @@ password: admin
 - [x] Stocks
 - [x] Buy Stocks
 - [x] Sell Stocks
-- [ ] Form Validation(Testing Required)
+- [x] Transactions List
+- [x] Withdraw From Loan and Demat Account
 - [ ] Currency Conversion in Deposit and Withdraw
-- [ ] Transactions List
 - [ ] Manager Transaction View
-- [ ] Transfer Money
+- [ ] Transfer Money between Accounts
 - [ ] DateObserver
-- [ ] Withdraw From Loan Account
+- [ ] Form Validation(Testing Required)
+
 
 ## Rules
 - 5000 minimum balance in savings account to open a demat account

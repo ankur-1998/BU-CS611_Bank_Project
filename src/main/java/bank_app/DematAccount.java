@@ -13,12 +13,17 @@ public class DematAccount extends Account {
     }
 
     public double getWithdrawalLimit() {
-        return 0.0f;
+        return balance < 0.0f ? 0.0f : balance;
     }
 
     public int withdraw(double amount) {
-        System.out.println("You cannot withdraw from a demat account.");
-        return 1;
+        if (amount > getWithdrawalLimit()) {
+            return 1;
+        }
+        balance -= amount;
+        WithdrawTransaction withdrawTransaction = new WithdrawTransaction(amount, "Cash Withdraw at ATM", Date.getInstance());
+        addTransaction(withdrawTransaction);
+        return 0;
     }
 
     public StockAsset getStockAssets(String stockSymbol) {
@@ -43,6 +48,7 @@ public class DematAccount extends Account {
 
     public void removeStockAsset(StockAsset stockAsset) {
         StockAsset existingStockAsset = stockAssets.get(stockAsset.getStockSymbol());
+        System.out.println("Selling stock asset: " + stockAsset.getStockSymbol());
         if (existingStockAsset != null) {
             existingStockAsset.setQuantity(existingStockAsset.getQuantity() - stockAsset.getQuantity());
             if (existingStockAsset.getQuantity() == 0) {

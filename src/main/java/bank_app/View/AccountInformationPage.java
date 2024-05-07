@@ -5,6 +5,9 @@ import bank_app.*;
 import javax.swing.*;
 import java.awt.*;
 
+import java.util.*;
+import java.util.List;
+
 public class AccountInformationPage extends ATMPage {
  
     private Account account;
@@ -85,9 +88,19 @@ public class AccountInformationPage extends ATMPage {
         });
         super.add(backButton, gbc);
 
-        gbc.gridx = 0;
-        gbc.gridy = ++row;
-        super.add(new JLabel("Transactions"), gbc);
+        List<Transaction> transactions = account.getTransactions();
+        JLabel transactionLabel = new JLabel("Transactions: ");
+        gbc.gridx = 1;
+        gbc.gridy = 0;
+        super.add(transactionLabel, gbc);
+        JLabel[] transactionLabels = new JLabel[transactions.size()];
+        for(int i = 0; i < transactions.size(); i++){
+            Transaction transaction = transactions.get(i);
+            transactionLabels[i] = new JLabel(transaction.toString());
+            gbc.gridx = 1;
+            gbc.gridy = i+1;
+            super.add(transactionLabels[i], gbc);
+        }
     }
 
     private void loanAccountView(){
@@ -147,9 +160,19 @@ public class AccountInformationPage extends ATMPage {
         });
         super.add(backButton, gbc);
 
-        gbc.gridx = 0;
-        gbc.gridy = ++row;
-        super.add(new JLabel("Transactions"), gbc);
+        List<Transaction> transactions = account.getTransactions();
+        JLabel transactionLabel = new JLabel("Transactions: ");
+        gbc.gridx = 1;
+        gbc.gridy = 0;
+        super.add(transactionLabel, gbc);
+        JLabel[] transactionLabels = new JLabel[transactions.size()];
+        for(int i = 0; i < transactions.size(); i++){
+            Transaction transaction = transactions.get(i);
+            transactionLabels[i] = new JLabel(transaction.toString());
+            gbc.gridx = 1;
+            gbc.gridy = i+1;
+            super.add(transactionLabels[i], gbc);
+        }
     }
 
     public void dematAccountView() {
@@ -243,9 +266,19 @@ public class AccountInformationPage extends ATMPage {
         });
         super.add(backButton, gbc);
 
-        gbc.gridx = 0;
-        gbc.gridy = ++row;
-        super.add(new JLabel("Transactions"), gbc);
+        List<Transaction> transactions = account.getTransactions();
+        JLabel transactionLabel = new JLabel("Transactions: ");
+        gbc.gridx = 1;
+        gbc.gridy = 0;
+        super.add(transactionLabel, gbc);
+        JLabel[] transactionLabels = new JLabel[transactions.size()];
+        for(int i = 0; i < transactions.size(); i++){
+            Transaction transaction = transactions.get(i);
+            transactionLabels[i] = new JLabel(transaction.toString());
+            gbc.gridx = 1;
+            gbc.gridy = i+1;
+            super.add(transactionLabels[i], gbc);
+        }
     }
 
 }

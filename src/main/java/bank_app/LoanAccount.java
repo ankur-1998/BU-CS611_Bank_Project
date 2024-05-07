@@ -4,11 +4,13 @@ package bank_app;
 public class LoanAccount extends Account {
     
     double interestRate = Constants.LOAN_ACCOUNT_INTEREST_RATE;
+    double loanAmount;
 
     public LoanAccount(double amount) {
         super();
         accountType = "Loan";
         balance = amount;
+        loanAmount = amount;
     }
 
     public void updateDate() {
@@ -16,12 +18,23 @@ public class LoanAccount extends Account {
     }
 
     public int withdraw(double amount) {
-        // balance += amount;
-        System.out.println("You cannot withdraw from a loan account.");
-        return 1;
+        if (amount > getWithdrawalLimit()) {
+            return 1;
+        }
+        balance -= amount;
+        WithdrawTransaction withdrawTransaction = new WithdrawTransaction(amount, "Cash Withdraw at ATM", Date.getInstance());
+        addTransaction(withdrawTransaction);
+        return 0;
     }
 
     public double getWithdrawalLimit() {
-        return 0.0f;
+        return balance < 0.0f ? 0.0f : balance;
+    }
+
+    @Override
+    public void deposit(double amount) {
+        balance += amount;
+        DepositTransaction depositTransaction = new DepositTransaction(amount, "Cash Deposit at ATM", Date.getInstance());
+        addTransaction(depositTransaction);
     }
 }

@@ -22,7 +22,7 @@ public class SellStocksPage extends ATMPage {
     private JLabel maxQuantityValue = new JLabel("0");
     private JLabel quantityLabel = new JLabel("Quantity:");
     private JTextField quantityField = new JTextField(10);
-    private JButton addButton = new JButton("Sell Stock");
+    private JButton sellButton = new JButton("Sell Stock");
     private JButton backButton = new JButton("Back");
     private JLabel balanceLabel = new JLabel("Available Balance:");
     private JLabel balanceValue;
@@ -98,10 +98,10 @@ public class SellStocksPage extends ATMPage {
         addCompLine(quantityField);
         addCompLine(totalLabel);
         addCompLine(priceTotalField);
-        addCompLine(addButton);
+        addCompLine(sellButton);
         addCompLine(backButton);
 
-        addButton.addActionListener(e -> {
+        sellButton.addActionListener(e -> {
             String stockName = (String) stockNameField.getSelectedItem();
             String quantityText = quantityField.getText();
 

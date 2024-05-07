@@ -2,11 +2,13 @@ package bank_app;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.io.Serializable;
+
 
 // This class will be used to represent dates.
 // This will be used to implement Observer pattern.
 // Everyone will watch the date to update their information.
-public class Date {
+public class Date implements Serializable {
 
     private int day;
     private int month;

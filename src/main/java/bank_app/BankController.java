@@ -108,7 +108,7 @@ public final class BankController {
     }
 
     public void withdraw(Account account, double amount) {
-        // account.withdraw(amount);
+        account.withdraw(amount);
         System.out.println("Withdrawing amount: " + amount);
     }
 
@@ -217,7 +217,9 @@ public final class BankController {
             System.out.println("Not enough stocks to sell");
             return 1;
         }
-        stockAsset.setQuantity(stockAsset.getQuantity() - quantity);
+        // stockAsset.setQuantity(stockAsset.getQuantity() - quantity);
+        StockAsset sellStockAsset = new StockAsset(stockAsset.getStock(), quantity);
+        account.removeStockAsset(sellStockAsset);
         return ret_value;
     }
 
