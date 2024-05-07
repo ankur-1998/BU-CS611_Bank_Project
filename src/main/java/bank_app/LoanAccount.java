@@ -4,7 +4,7 @@ package bank_app;
 // This class represents a loan account.
 public class LoanAccount extends Account {
     
-    float interestRate = Constants.LOAN_ACCOUNT_INTEREST_RATE;
+    double interestRate = Constants.LOAN_ACCOUNT_INTEREST_RATE;
 
     public LoanAccount() {
         super();
@@ -13,5 +13,15 @@ public class LoanAccount extends Account {
 
     public void updateDate() {
         // Transaction transaction = new Transaction("Interest", balance * interestRate);
+    }
+
+    public int withdraw(double amount) {
+        // balance += amount;
+        System.out.println("You cannot withdraw from a loan account.");
+        return 1;
+    }
+
+    public double getWithdrawalLimit() {
+        return 0.0f;
     }
 }

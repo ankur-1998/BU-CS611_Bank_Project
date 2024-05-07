@@ -1,8 +1,8 @@
 package bank_app;
 
-import bank_app.View.*;
-
 import java.util.*;
+
+import bank_app.view.*;
 
 // This class will be used to control the bank.
 public final class BankController {
@@ -111,5 +111,46 @@ public final class BankController {
     public void transfer(Account fromAccount, Account toAccount, double amount) {
         // fromAccount.transfer(toAccount, amount);
         System.out.println("Transferring amount: " + amount);
+    }
+
+    public void openDepositPage(Account account) {
+        DepositPage depositPage = new DepositPage(account);
+        atmView.updatePanel(depositPage);
+    }
+
+    public void openWithdrawPage(Account account) {
+        WithdrawPage withdrawPage = new WithdrawPage(account);
+        atmView.updatePanel(withdrawPage);
+    }
+
+    public void openAccountInformationPage(Account account) {
+        AccountInformationPage accountInformationPage = new AccountInformationPage(account);
+        atmView.updatePanel(accountInformationPage);
+    }
+
+    public void openTransferPage(Account fromAccount) {
+        TransferPage transferPage = new TransferPage(fromAccount);
+        atmView.updatePanel(transferPage);
+    }
+
+    public void openWelcomePage() {
+        WelcomeView welcomeView = new WelcomeView();
+        atmView.updatePanel(welcomeView);
+    }
+
+    public void showCollateralPage(Customer customer) {
+        ViewCollateralPage collateralPage = new ViewCollateralPage(customer);
+        atmView.updatePanel(collateralPage);
+    }
+
+    public void openGiveCollateralPage(Customer customer) {
+        GiveCollateralPage giveCollateralPage = new GiveCollateralPage(customer);
+        atmView.updatePanel(giveCollateralPage);
+    }
+
+    public void giveCollateral(Customer customer, String collateralType, double collateralValue) {
+        // customer.setCollateral(collateral);
+        Collateral collateral = new Collateral(collateralType, collateralValue);
+        customer.setCollateral(collateral);
     }
 }

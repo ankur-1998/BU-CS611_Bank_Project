@@ -9,4 +9,13 @@ public class DematAccount extends Account {
         super();
         accountType = "Demat";
     }
+
+    public double getWithdrawalLimit() {
+        return 0.0f;
+    }
+
+    public int withdraw(double amount) {
+        System.out.println("You cannot withdraw from a demat account.");
+        return 1;
+    }
 }

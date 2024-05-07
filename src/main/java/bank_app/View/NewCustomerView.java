@@ -1,4 +1,4 @@
-package bank_app.View;
+package bank_app.view;
 import javax.swing.*;
 import bank_app.*;
 import java.awt.*;
@@ -151,8 +151,12 @@ public class NewCustomerView extends ATMPage{
 
         gbc.gridx = 0;
         gbc.gridy = row++;
-        JButton jbtExit = new JButton("Exit");
-        super.add(jbtExit, gbc);
+        JButton jbtBack = new JButton("Back");
+        jbtBack.addActionListener(e -> {
+            System.out.println("Back button clicked");
+            bankController.openWelcomePage();
+        });
+        super.add(jbtBack, gbc);
 
         blankLabel = new JLabel("");
         gbc.gridx = 0;

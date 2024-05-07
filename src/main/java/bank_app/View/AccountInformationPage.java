@@ -1,4 +1,4 @@
-package bank_app.View;
+package bank_app.view;
 
 import bank_app.*;
 
@@ -15,7 +15,7 @@ public class AccountInformationPage extends ATMPage {
         this.account = account;
         String accountType = account.getAccountType();
 
-        if(accountType.equals("Checking") || accountType.equals("Savings")){
+        if(accountType.equals("Checking") || accountType.equals("Saving")){
             simpleAccountView();
         }
         // } else if(accountType.equals("Loan")){
@@ -49,6 +49,33 @@ public class AccountInformationPage extends ATMPage {
         gbc.gridx = 0;
         gbc.gridy = ++row;
         super.add(new JLabel("Balance: " + account.getBalance()), gbc);
+
+        // Deposit Button
+        gbc.gridx = 0;
+        gbc.gridy = ++row;
+        JButton depositButton = new JButton("Deposit");
+        depositButton.addActionListener(e -> {
+            bankController.openDepositPage(account);
+        });
+        super.add(depositButton, gbc);
+
+        
+        double withdrawLimit = account.getWithdrawalLimit();
+        gbc.gridx = 0;
+        gbc.gridy = ++row;
+        super.add(new JLabel("Withdrawal Limit: " + withdrawLimit), gbc);
+
+        // Withdraw Button
+        gbc.gridx = 0;
+        gbc.gridy = ++row;
+        JButton withdrawButton = new JButton("Withdraw");
+        withdrawButton.addActionListener(e -> {
+            bankController.openWithdrawPage(account);
+        });
+        if (withdrawLimit <= 0) {
+            withdrawButton.setEnabled(false);
+        }
+        super.add(withdrawButton, gbc);
 
         // Back Button
         gbc.gridx = 0;

@@ -1,4 +1,4 @@
-package bank_app.View;
+package bank_app.view;
 
 import javax.swing.*;
 import bank_app.*;

@@ -1,4 +1,4 @@
-package bank_app.View;
+package bank_app.view;
 
 import bank_app.*;
 
@@ -7,8 +7,6 @@ import javax.swing.*;
 
 public class CustomerOverviewPage extends ATMPage {
 
-    Bank bank = Bank.getInstance();
-    BankController bankController = BankController.getInstance();
     Customer customer;
     
     JLabel blankLabel;
@@ -23,6 +21,7 @@ public class CustomerOverviewPage extends ATMPage {
         boolean hasSavingAccount = customer.getSavingAccount() != null;
         boolean hasLoanAccount = customer.getLoanAccount() != null;
         boolean hasDematAccount = customer.getDematAccount() != null;
+        boolean hasCollateralAccount = customer.getCollateral() != null;
 
         super.setLayout(new GridBagLayout());
 
@@ -48,11 +47,15 @@ public class CustomerOverviewPage extends ATMPage {
             System.out.println("Checking Account Button Clicked");
             if(hasCheckingAccount){
                 System.out.println("View Checking Account");
-            }else {
-                int canOpen = bankController.openAccount("checking");
+                bankController.openAccountInformationPage(customer.getCheckingAccount());
+            } else {
+                int canOpen = bankController.openAccount("Checking");
                 if (canOpen == 2){
+                    System.out.println("Not Eligible for Checking Account");
                     blankLabel.setText("Not Eligible for Checking Account");
                 }
+                System.out.println("Checking Account Opened : " + canOpen);
+                bankController.openCustomerOverviewPage();
             }
             
         });
@@ -65,13 +68,17 @@ public class CustomerOverviewPage extends ATMPage {
         JButton savingAccountButton = new JButton(savingAccountText);
         savingAccountButton.addActionListener(e -> {
             System.out.println("Saving Account Button Clicked");
-            if(hasCheckingAccount){
+            if(hasSavingAccount){
                 System.out.println("View Saving Account");
+                bankController.openAccountInformationPage(customer.getSavingAccount());
             }else {
-                int canOpen = bankController.openAccount("saving");
+                int canOpen = bankController.openAccount("Saving");
                 if (canOpen == 2){
+                    System.out.println("Not Eligible for Saving Account");
                     blankLabel.setText("Not Eligible for Saving Account");
                 }
+                System.out.println("Opened Saving Account : " + canOpen);
+                bankController.openCustomerOverviewPage();
             }
         });
         super.add(savingAccountButton, gbc);
@@ -86,7 +93,7 @@ public class CustomerOverviewPage extends ATMPage {
             if(hasCheckingAccount){
                 System.out.println("View Loan Account");
             }else {
-                int canOpen = bankController.openAccount("loan");
+                int canOpen = bankController.openAccount("Loan");
                 if (canOpen == 2){
                     blankLabel.setText("Not Eligible for Loan Account");
                 }
@@ -104,7 +111,7 @@ public class CustomerOverviewPage extends ATMPage {
             if(hasCheckingAccount){
                 System.out.println("View Demat Account");
             }else {
-                int canOpen = bankController.openAccount("demat");
+                int canOpen = bankController.openAccount("Demat");
                 if (canOpen == 2){
                     blankLabel.setText("Not Eligible for Demat Account");
                 }
@@ -115,9 +122,17 @@ public class CustomerOverviewPage extends ATMPage {
         //Add Collateral Account Button
         gbc.gridx = 0;
         gbc.gridy = ++row;
-        JButton collateralAccountButton = new JButton("Add Collateral Account");
+        String collateralAccountText = hasCollateralAccount ? "View Collateral" : "Give Collateral";
+        JButton collateralAccountButton = new JButton(collateralAccountText);
         collateralAccountButton.addActionListener(e -> {
             System.out.println("Collateral Account Button Clicked");
+            if(hasCollateralAccount){
+                System.out.println("View Collateral Account");
+                bankController.showCollateralPage(customer);
+            }else {
+                System.out.println("Give Collateral");
+                bankController.openGiveCollateralPage(customer);
+            }
         });
         super.add(collateralAccountButton, gbc);
 
