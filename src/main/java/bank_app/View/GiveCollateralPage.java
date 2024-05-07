@@ -49,6 +49,7 @@ public class GiveCollateralPage extends ATMPage {
         gbc.gridx = 0;
         addCompLine(collateralLabel);
         addCompLine(collateralField);
+        addCompLine(collateralType);
         addCompLine(collateralButton);
         addCompLine(backButton);
     }
