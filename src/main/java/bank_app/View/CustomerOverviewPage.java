@@ -90,13 +90,11 @@ public class CustomerOverviewPage extends ATMPage {
         JButton loanAccountButton = new JButton(loanAccountText);
         loanAccountButton.addActionListener(e -> {
             System.out.println("Loan Account Button Clicked");
-            if(hasCheckingAccount){
-                System.out.println("View Loan Account");
-            }else {
-                int canOpen = bankController.openAccount("Loan");
-                if (canOpen == 2){
-                    blankLabel.setText("Not Eligible for Loan Account");
-                }
+            if(hasLoanAccount){
+                System.out.println("View Loan Information");
+                bankController.openAccountInformationPage(customer.getLoanAccount());
+            } else {
+                bankController.openNewLoanAccountPage(customer);
             }
         });
         super.add(loanAccountButton, gbc);

@@ -49,10 +49,6 @@ public class AccountFactory {
                 SavingAccount savingAccount = new SavingAccount();
                 customer.setSavingAccount(savingAccount);
                 account = savingAccount;
-            } else if (accountType.equals("Loan")) {
-                LoanAccount loanAccount = new LoanAccount();
-                customer.setLoanAccount(loanAccount);
-                account = loanAccount;
             } else if (accountType.equals("Demat")) {
                 DematAccount dematAccount = new DematAccount();
                 customer.setDematAccount(dematAccount);

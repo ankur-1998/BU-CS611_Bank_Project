@@ -17,6 +17,8 @@ public class AccountInformationPage extends ATMPage {
 
         if(accountType.equals("Checking") || accountType.equals("Saving")){
             simpleAccountView();
+        } else if(accountType.equals("Loan")){
+            loanAccountView();
         }
         // } else if(accountType.equals("Loan")){
         //     loanAccountView(balance);
@@ -76,6 +78,68 @@ public class AccountInformationPage extends ATMPage {
             withdrawButton.setEnabled(false);
         }
         super.add(withdrawButton, gbc);
+
+        // Back Button
+        gbc.gridx = 0;
+        gbc.gridy = ++row;
+        JButton backButton = new JButton("Back");
+        backButton.addActionListener(e -> {
+            bankController.openCustomerOverviewPage();
+        });
+        super.add(backButton, gbc);
+
+        gbc.gridx = 0;
+        gbc.gridy = ++row;
+        super.add(new JLabel("Transactions"), gbc);
+    }
+
+    private void loanAccountView(){
+        String accountType = account.getAccountType();
+        Customer customer = BankController.getInstance().getCurrentCustomer();
+        Collateral collateral = customer.getCollateral();
+
+        System.out.println("Account Type: " + accountType + " view created");
+
+        super.setLayout(new GridBagLayout());
+
+        GridBagConstraints gbc = new GridBagConstraints();
+        gbc.fill = GridBagConstraints.HORIZONTAL;
+        gbc.insets = new Insets(5, 4, 5, 4);
+
+        int row = 0;
+
+        gbc.gridx = 0;
+        gbc.gridy = row;
+        super.add(new JLabel(accountType + " Account"), gbc);
+
+        gbc.gridx = 0;
+        gbc.gridy = ++row;
+        super.add(new JLabel("Account Number: " + this.account.getAccountNumber()), gbc);
+
+        gbc.gridx = 0;
+        gbc.gridy = ++row;
+        super.add(new JLabel("Loan Amount: " + account.getBalance()), gbc);
+
+        gbc.gridx = 0;
+        gbc.gridy = ++row;
+        super.add(new JLabel("Interest Rate: " + Constants.LOAN_ACCOUNT_INTEREST_RATE), gbc);
+
+        gbc.gridx = 0;
+        gbc.gridy = ++row;
+        super.add(new JLabel("Collateral Type: " + collateral.getType()), gbc);
+
+        gbc.gridx = 0;
+        gbc.gridy = ++row;
+        super.add(new JLabel("Collateral Value: " + collateral.getValue()), gbc);
+
+        // // Pay Loan Button
+        // gbc.gridx = 0;
+        // gbc.gridy = ++row;
+        // JButton payLoanButton = new JButton("Pay Loan");
+        // payLoanButton.addActionListener(e -> {
+        //     bankController.openPayLoanPage(account);
+        // });
+        // super.add(payLoanButton, gbc);
 
         // Back Button
         gbc.gridx = 0;

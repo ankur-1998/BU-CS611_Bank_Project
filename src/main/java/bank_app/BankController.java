@@ -94,10 +94,12 @@ public final class BankController {
 
     public int openAccount(String accountType) {
         AccountFactory accountFactory = new AccountFactory();
-        Customer customer = getCurrentCustomer();
+        Customer customer = getCurrentCustomer();        
         int ret_value = accountFactory.createAccount(accountType, customer);
         return ret_value;
     }
+
+
 
     public void deposit(Account account, double amount) {
         account.deposit(amount);
@@ -146,6 +148,11 @@ public final class BankController {
     public void openGiveCollateralPage(Customer customer) {
         GiveCollateralPage giveCollateralPage = new GiveCollateralPage(customer);
         atmView.updatePanel(giveCollateralPage);
+    }
+
+    public void openNewLoanAccountPage(Customer customer) {
+        NewLoanAccountPage loanAccountPage = new NewLoanAccountPage(customer);
+        atmView.updatePanel(loanAccountPage);
     }
 
     public void giveCollateral(Customer customer, String collateralType, double collateralValue) {
