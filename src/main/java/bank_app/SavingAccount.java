@@ -4,7 +4,7 @@ package bank_app;
 // This class represents a saving account.
 public class SavingAccount extends Account implements DateObserver {
     
-    private float interestRate = Constants.SAVING_ACCOUNT_INTEREST_RATE;
+    private double interestRate = Constants.SAVING_ACCOUNT_INTEREST_RATE;
 
     private boolean hasDematAccount;
 
