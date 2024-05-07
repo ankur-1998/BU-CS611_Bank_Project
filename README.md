@@ -18,7 +18,7 @@ password: admin
 - [x] Buy Stocks
 - [x] Sell Stocks
 - [ ] Form Validation(Testing Required)
-- [ ] Currency
+- [ ] Currency Conversion in Deposit and Withdraw
 - [ ] Transactions List
 - [ ] Manager Transaction View
 - [ ] Transfer Money
@@ -40,3 +40,5 @@ password: admin
 - [ ] Observer
 - [ ] Strategy
 - [x] Proxy
+- [X] MVC
+- [X] Iterator
