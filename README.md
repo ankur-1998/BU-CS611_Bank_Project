@@ -1,3 +1,7 @@
+# Manager
+id: admin
+password: admin
+
 # Progress
 
 - [x] Class Structure
@@ -17,7 +21,16 @@
 - [ ] Currency
 - [ ] Transactions List
 - [ ] Manager Transaction View
+- [ ] Transfer Money
 - [ ] DateObserver
+
+## Rules
+- 5000 minimum balance in savings account to open a demat account
+- Anyone can open a savings or checking account
+- 2500 minimum balance in savings account to buy stocks
+- Need Collateral to open a loan account
+- Manager can view all accounts and transactions
+- Manager can add new stocks
 
 
 ## Patterns
