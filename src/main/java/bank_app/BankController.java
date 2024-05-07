@@ -103,4 +103,13 @@ public final class BankController {
         account.deposit(amount);
     }
 
+    public void withdraw(Account account, double amount) {
+        // account.withdraw(amount);
+        System.out.println("Withdrawing amount: " + amount);
+    }
+
+    public void transfer(Account fromAccount, Account toAccount, double amount) {
+        // fromAccount.transfer(toAccount, amount);
+        System.out.println("Transferring amount: " + amount);
+    }
 }

@@ -4,7 +4,9 @@ package bank_app;
 // This class represents a saving account.
 public class SavingAccount extends Account implements DateObserver {
     
-    float interestRate = Constants.SAVING_ACCOUNT_INTEREST_RATE;
+    private float interestRate = Constants.SAVING_ACCOUNT_INTEREST_RATE;
+
+    private boolean hasDematAccount;
 
     SavingAccount() {
         super();
@@ -18,4 +20,24 @@ public class SavingAccount extends Account implements DateObserver {
         balance += balance * interestRate;
     }
 
+    public double getWithdrawalLimit() {
+        if (hasDematAccount) {
+            double value = balance - Constants.MIN_BALANCE_FOR_DEMAT_TRANS;
+            return value < 0.0f ? 0.0f : value;
+        } else {
+            return balance < 0.0f ? 0.0f : balance;
+        }
+    } 
+
+    public int withdraw(double amount) {
+        if (amount > getWithdrawalLimit()) {
+            return 1;
+        }
+        balance -= amount;
+        return 0;
+    }
+
+    public void setHasDematAccount(boolean hasDematAccount) {
+        this.hasDematAccount = hasDematAccount;
+    }
 }

@@ -8,4 +8,16 @@ public class CheckingAccount extends Account {
         accountType = "Checking";
     }
     
+    public double getWithdrawalLimit() {
+        return balance < 0.0f ? 0.0f : balance;
+    }
+
+    public int withdraw(double amount) {
+        if (amount > getWithdrawalLimit()) {
+            return 1;
+        }
+        balance -= amount;
+        return 0;
+    }
+
 }

@@ -5,12 +5,12 @@ import java.util.*;
 import java.io.Serializable;
 // This is an abstract class that represents an account.
 public abstract class Account implements Serializable, Withdrawable{
-    protected float balance;
+    protected double balance;
     protected int accountNumber;
     protected List<Transaction> transactions = new ArrayList<Transaction>();
     protected String accountType;
 
-    public float getBalance() {
+    public double getBalance() {
         return balance;
     }
 
@@ -35,7 +35,7 @@ public abstract class Account implements Serializable, Withdrawable{
         return accountNumber;
     }
 
-    public void deposit(float amount) {
+    public void deposit(double amount) {
         balance += amount;
     }
 
