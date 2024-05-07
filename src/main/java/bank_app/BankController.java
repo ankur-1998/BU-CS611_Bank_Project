@@ -47,8 +47,7 @@ public final class BankController {
             System.out.println("Login successful");
             currentProfile = loginSuccess;
             if (loginSuccess.getUsername().equals("admin")) {
-                ViewAndCreateStocksPage viewAndCreateStocksPage = new ViewAndCreateStocksPage();
-                atmView.updatePanel(viewAndCreateStocksPage);
+                openManagerOverviewPage();
                 return;
             }
             openCustomerOverviewPage();
@@ -169,5 +168,15 @@ public final class BankController {
     public void openViewAndCreateStocksPage() {
         ViewAndCreateStocksPage viewAndCreateStocksPage = new ViewAndCreateStocksPage();
         atmView.updatePanel(viewAndCreateStocksPage);
+    }
+
+    public void openManagerOverviewPage() {
+        ManagerOverviewPage managerOverviewPage = new ManagerOverviewPage();
+        atmView.updatePanel(managerOverviewPage);
+    }
+
+    public void signOut() {
+        currentProfile = null;
+        openWelcomePage();
     }
 }

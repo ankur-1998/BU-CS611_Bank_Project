@@ -7,7 +7,7 @@ import java.awt.*;
 import java.util.List;
 import java.util.ArrayList;
 
-public class ViewAndCreateStocksPage extends ATMPage{
+public class ViewAndCreateStocksPage extends ATMPage {
     
     private List<Stock> stock = bank.getStocksList();
     private String[] stockSymbols;
@@ -24,7 +24,7 @@ public class ViewAndCreateStocksPage extends ATMPage{
     public ViewAndCreateStocksPage() {        
 
         backButton.addActionListener(e -> {
-            bankController.openCustomerOverviewPage();
+            bankController.openManagerOverviewPage();
         });
 
         super.setLayout(new GridBagLayout());
