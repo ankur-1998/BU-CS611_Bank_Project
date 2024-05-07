@@ -40,9 +40,9 @@ public class DataManager {
                 if (parts.length == 2) { // Ensure the line has both username and password
                     String username = parts[0];
                     String password = parts[1];
-                    Profile profile = new Profile(username, password, 0);
-                    profile.username = username;
-                    profile.password = password;
+                    String userId = parts[2];
+                    int userIdInt = Integer.parseInt(userId);
+                    Profile profile = new Profile(username, password, userIdInt);
                     profiles.add(profile);
                 } else {
                     System.err.println("Invalid line format: " + line);
@@ -56,10 +56,14 @@ public class DataManager {
     }
 
     public void SaveLoginProfiles(List<Profile> profiles) {
+        System.out.println("Saving login profiles");
         try {
             FileWriter writer = new FileWriter("./bank_app/data/userProfiles.csv", false);
             for (Profile profile : profiles) {
-                writer.write(profile.username + "," + profile.password + profile.userId + "\n");
+                String username = profile.getUsername();
+                String password = profile.getPassword();
+                String userId = Integer.toString(profile.getUserId());
+                writer.write(username + "," + password + "," + userId + "\n");
             }
             writer.close();
         } catch (IOException e) {

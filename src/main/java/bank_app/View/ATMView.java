@@ -16,7 +16,7 @@ public class ATMView extends JFrame {
         // call my function when exit button is clicked
         addWindowListener(new WindowAdapter() {
             public void windowClosing(WindowEvent e) {
-                Exit exit = new Exit();
+                Exit.exit();
             }
         });        
 

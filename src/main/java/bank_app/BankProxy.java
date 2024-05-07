@@ -1,7 +1,7 @@
 package bank_app;
 
 public class BankProxy {
-    private Bank bank = Bank.getInstance();
+    // private Bank bank = Bank.getInstance();
 
     private static BankProxy instance = null;
 

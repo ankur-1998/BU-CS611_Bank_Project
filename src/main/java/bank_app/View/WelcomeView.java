@@ -11,7 +11,6 @@ public class WelcomeView extends ATMPage {
     public WelcomeView() {
 
         System.out.println("WelcomeView created");
-        super.setLayout(new BorderLayout()); // Set BorderLayout for the frame
 
         super.setLayout(new GridBagLayout()); // Set GridBagLayout for the super
 
@@ -61,7 +60,7 @@ public class WelcomeView extends ATMPage {
         // Exit button
         jbtExit.addActionListener(e -> {
             System.out.println("Exit button clicked");
-            Exit exit = new Exit();
+            Exit.exit();
         });
         
     }

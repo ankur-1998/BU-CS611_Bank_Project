@@ -7,11 +7,11 @@ public class Bank implements Serializable {
 
     private static final long serialVersionUID = 1L;
     
-    // Singleton constructor
     private static Bank instance = null;
     private List<Profile> profiles = new ArrayList<Profile>();
-    // Create hashmap to store customer data
     private HashMap<Integer, Customer> customersMap = new HashMap<Integer, Customer>();
+    private HashMap<Integer, Account> accountsMap = new HashMap<Integer, Account>();
+    private HashMap<Integer, Transaction> transactionsMap = new HashMap<Integer, Transaction>();
 
     private Bank() {
         DataManager dataManager = new DataManager();
@@ -57,5 +57,29 @@ public class Bank implements Serializable {
 
     public HashMap<Integer, Customer> getCustomersMap() {
         return customersMap;
+    }
+
+    public void addAccount(Account account, int accountNumber) {
+        accountsMap.put(accountNumber, account);
+    }
+
+    public Account getAccount(int accountNumber) {
+        return accountsMap.get(accountNumber);
+    }
+
+    public HashMap<Integer, Account> getAccountsMap() {
+        return accountsMap;
+    }
+
+    public void addTransaction(Transaction transaction, int transactionId) {
+        transactionsMap.put(transactionId, transaction);
+    }
+
+    public Transaction getTransaction(int transactionId) {
+        return transactionsMap.get(transactionId);
+    }
+
+    public HashMap<Integer, Transaction> getTransactionsMap() {
+        return transactionsMap;
     }
 }

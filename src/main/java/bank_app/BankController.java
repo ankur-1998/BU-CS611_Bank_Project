@@ -1,8 +1,8 @@
 package bank_app;
 
-import javax.swing.JPanel;
-
 import bank_app.View.*;
+
+import java.util.*;
 
 // This class will be used to control the bank.
 public final class BankController {
@@ -13,6 +13,8 @@ public final class BankController {
 
     // Make the constructor private to prevent instantiation
     private BankController() {
+        DataManager dataManager = new DataManager();
+        dataManager.SaveLoginProfiles(bank.getProfiles());
     }
 
     // Add singleton instance
@@ -44,6 +46,7 @@ public final class BankController {
         if (loginSuccess!=null) {
             System.out.println("Login successful");
             currentProfile = loginSuccess;
+            openCustomerOverviewPage();
         } else {
             System.out.println("Login failed");
             LoginView loginView = new LoginView();
@@ -65,8 +68,11 @@ public final class BankController {
     }
 
     public boolean checkUsername(String username) {
-        for (Profile profile : bank.getProfiles()) {
+        List<Profile> profiles = bank.getProfiles();
+        System.out.println("profile size: " + profiles.size());
+        for (Profile profile : profiles) {
             String profileUsername = profile.getUsername();
+            System.out.println("Checking username: " + profileUsername);
             if (profileUsername.equals(username)) {
                 System.out.println("Username already exists");
                 return false;
@@ -79,6 +85,22 @@ public final class BankController {
         int userId = currentProfile.getUserId();
         Customer customer = bank.getCustomer(userId);
         return customer;
+    }
+
+    public void openCustomerOverviewPage() {
+        CustomerOverviewPage customerOverviewPage = new CustomerOverviewPage();
+        atmView.updatePanel(customerOverviewPage);
+    }
+
+    public int openAccount(String accountType) {
+        AccountFactory accountFactory = new AccountFactory();
+        Customer customer = getCurrentCustomer();
+        int ret_value = accountFactory.createAccount(accountType, customer);
+        return ret_value;
+    }
+
+    public void deposit(Account account, double amount) {
+        account.deposit(amount);
     }
 
 }

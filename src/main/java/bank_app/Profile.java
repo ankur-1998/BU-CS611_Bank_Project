@@ -1,6 +1,8 @@
 package bank_app;
 
-public class Profile {
+import java.io.Serializable;
+
+public class Profile implements Serializable {
     private String username;
     private String password;
     private int userId;
@@ -10,8 +12,6 @@ public class Profile {
         this.username = username;
         this.password = password;
         this.userId = userId;
-        CustomerFactory customerFactory = new CustomerFactory();
-        // this.user = customerFactory.createUser();
     }
 
     public String getUsername() {
@@ -25,5 +25,7 @@ public class Profile {
     public int getUserId() {
         return userId;
     }
+
+
 
 }

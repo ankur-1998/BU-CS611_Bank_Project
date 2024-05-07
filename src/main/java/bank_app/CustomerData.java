@@ -1,6 +1,8 @@
 package bank_app;
 
-public class CustomerData {
+import java.io.Serializable;
+
+public class CustomerData implements Serializable {
     private String name;
     private String address;
     private String phone;

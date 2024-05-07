@@ -1,10 +1,11 @@
 package bank_app;
 
 import java.util.List;
+import java.io.Serializable;
 
 
 // This class represents a customer of the bank
-public class Customer extends User {
+public class Customer extends User implements Serializable {
     int customerId;
     CustomerData customerData;
     CheckingAccount checkingAccount;
@@ -12,14 +13,11 @@ public class Customer extends User {
     LoanAccount loanAccount;
     DematAccount dematAccount;
     List<Transaction> transactions;
+    Collateral collateral;
 
     public Customer(CustomerData customerData, int customerId) {
         this.customerData = customerData;
         this.customerId = customerId;
-        this.checkingAccount = new CheckingAccount();
-        this.savingAccount = new SavingAccount();
-        this.loanAccount = new LoanAccount();
-        this.dematAccount = new DematAccount();
     }
 
     public CustomerData getCustomerData(){
@@ -44,5 +42,33 @@ public class Customer extends User {
 
     public DematAccount getDematAccount() {
         return dematAccount;
+    }
+
+    public List<Transaction> getTransactions() {
+        return transactions;
+    }
+
+    public Collateral getCollateral() {
+        return collateral;
+    }
+
+    public void setCheckingAccount(CheckingAccount checkingAccount) {
+        this.checkingAccount = checkingAccount;
+    }
+
+    public void setSavingAccount(SavingAccount savingAccount) {
+        this.savingAccount = savingAccount;
+    }
+
+    public void setLoanAccount(LoanAccount loanAccount) {
+        this.loanAccount = loanAccount;
+    }
+
+    public void setDematAccount(DematAccount dematAccount) {
+        this.dematAccount = dematAccount;
+    }
+
+    public void setCollateral(Collateral collateral) {
+        this.collateral = collateral;
     }
 }

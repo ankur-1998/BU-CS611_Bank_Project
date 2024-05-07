@@ -11,7 +11,6 @@ compile:
 # Add Windows command to remove all .class files also inside subdirectories
 clean:
 	del /s /q bank_app\*.class
-	del /s /q bank_app\View\*.class
 
 
 run:

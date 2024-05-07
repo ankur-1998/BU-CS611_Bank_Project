@@ -11,6 +11,7 @@ public class CustomerOverviewPage extends ATMPage {
     BankController bankController = BankController.getInstance();
     Customer customer;
     
+    JLabel blankLabel;
 
     public CustomerOverviewPage() {
         System.out.println("CustomeOverviewPage created");
@@ -45,6 +46,15 @@ public class CustomerOverviewPage extends ATMPage {
         JButton checkingAccountButton = new JButton(checkingAccountText);
         checkingAccountButton.addActionListener(e -> {
             System.out.println("Checking Account Button Clicked");
+            if(hasCheckingAccount){
+                System.out.println("View Checking Account");
+            }else {
+                int canOpen = bankController.openAccount("checking");
+                if (canOpen == 2){
+                    blankLabel.setText("Not Eligible for Checking Account");
+                }
+            }
+            
         });
         super.add(checkingAccountButton, gbc);
 
@@ -55,6 +65,14 @@ public class CustomerOverviewPage extends ATMPage {
         JButton savingAccountButton = new JButton(savingAccountText);
         savingAccountButton.addActionListener(e -> {
             System.out.println("Saving Account Button Clicked");
+            if(hasCheckingAccount){
+                System.out.println("View Saving Account");
+            }else {
+                int canOpen = bankController.openAccount("saving");
+                if (canOpen == 2){
+                    blankLabel.setText("Not Eligible for Saving Account");
+                }
+            }
         });
         super.add(savingAccountButton, gbc);
 
@@ -65,6 +83,14 @@ public class CustomerOverviewPage extends ATMPage {
         JButton loanAccountButton = new JButton(loanAccountText);
         loanAccountButton.addActionListener(e -> {
             System.out.println("Loan Account Button Clicked");
+            if(hasCheckingAccount){
+                System.out.println("View Loan Account");
+            }else {
+                int canOpen = bankController.openAccount("loan");
+                if (canOpen == 2){
+                    blankLabel.setText("Not Eligible for Loan Account");
+                }
+            }
         });
         super.add(loanAccountButton, gbc);
 
@@ -75,9 +101,32 @@ public class CustomerOverviewPage extends ATMPage {
         JButton dematAccountButton = new JButton(dematAccountText);
         dematAccountButton.addActionListener(e -> {
             System.out.println("Demat Account Button Clicked");
+            if(hasCheckingAccount){
+                System.out.println("View Demat Account");
+            }else {
+                int canOpen = bankController.openAccount("demat");
+                if (canOpen == 2){
+                    blankLabel.setText("Not Eligible for Demat Account");
+                }
+            }
         });
         super.add(dematAccountButton, gbc);
-        
+
+        //Add Collateral Account Button
+        gbc.gridx = 0;
+        gbc.gridy = ++row;
+        JButton collateralAccountButton = new JButton("Add Collateral Account");
+        collateralAccountButton.addActionListener(e -> {
+            System.out.println("Collateral Account Button Clicked");
+        });
+        super.add(collateralAccountButton, gbc);
+
+        // Add blank label for errors
+        gbc.gridx = 0;
+        gbc.gridy = ++row;
+        blankLabel = new JLabel("");
+        super.add(blankLabel, gbc);
+
 
     }
     

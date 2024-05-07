@@ -134,7 +134,7 @@ public class NewCustomerView extends ATMPage{
 
             check = bankController.checkUsername(username);
 
-            if (check) {
+            if (!check) {
                 System.out.println("Username already exists");
                 blankLabel.setText("Username already exists");
                 blankLabel.setForeground(Color.RED);

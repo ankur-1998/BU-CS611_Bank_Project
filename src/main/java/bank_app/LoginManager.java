@@ -12,8 +12,12 @@ public class LoginManager {
     }
 
     public Profile login(String username, String password){
+        System.out.println("Profiles size: " + profiles.size());
         for(Profile profile : this.profiles){
-            if(profile.username.equals(username) && profile.password.equals(password)){
+            String profileUsername = profile.getUsername();
+            String profilePassword = profile.getPassword();
+            System.out.println("Checking with Profile username: " + profileUsername + " Profile password: " + profilePassword);
+            if(profileUsername.equals(username) && profilePassword.equals(password)){
                 return profile;
             }
         }
