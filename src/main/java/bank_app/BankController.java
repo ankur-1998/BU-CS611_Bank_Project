@@ -46,6 +46,11 @@ public final class BankController {
         if (loginSuccess!=null) {
             System.out.println("Login successful");
             currentProfile = loginSuccess;
+            if (loginSuccess.getUsername().equals("admin")) {
+                ViewAndCreateStocksPage viewAndCreateStocksPage = new ViewAndCreateStocksPage();
+                atmView.updatePanel(viewAndCreateStocksPage);
+                return;
+            }
             openCustomerOverviewPage();
         } else {
             System.out.println("Login failed");
@@ -159,5 +164,10 @@ public final class BankController {
         // customer.setCollateral(collateral);
         Collateral collateral = new Collateral(collateralType, collateralValue);
         customer.setCollateral(collateral);
+    }
+
+    public void openViewAndCreateStocksPage() {
+        ViewAndCreateStocksPage viewAndCreateStocksPage = new ViewAndCreateStocksPage();
+        atmView.updatePanel(viewAndCreateStocksPage);
     }
 }

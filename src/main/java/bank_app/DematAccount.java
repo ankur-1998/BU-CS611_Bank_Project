@@ -1,13 +1,15 @@
 package bank_app;
-
+ import java.util.*;
 
 // This class represents a demat account.
 public class DematAccount extends Account {
     
+    private List<StockAsset> stockAssets;
 
     public DematAccount() {
         super();
         accountType = "Demat";
+        stockAssets = new ArrayList<StockAsset>();
     }
 
     public double getWithdrawalLimit() {

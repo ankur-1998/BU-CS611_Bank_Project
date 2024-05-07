@@ -13,6 +13,10 @@
 - [x] Class Structure
 - [x] Creating New files
 - [x] Implement DateObserver
+- [ ] Currency
+- [ ] Transactions
+- [ ] Stocks
+- [ ] Manager
 
 ## Ankur
 

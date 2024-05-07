@@ -12,6 +12,7 @@ public class Bank implements Serializable {
     private HashMap<Integer, Customer> customersMap = new HashMap<Integer, Customer>();
     private HashMap<Integer, Account> accountsMap = new HashMap<Integer, Account>();
     private HashMap<Integer, Transaction> transactionsMap = new HashMap<Integer, Transaction>();
+    private List<Stock> stocksList = new ArrayList<Stock>();
 
     private Bank() {
         DataManager dataManager = new DataManager();
@@ -81,5 +82,13 @@ public class Bank implements Serializable {
 
     public HashMap<Integer, Transaction> getTransactionsMap() {
         return transactionsMap;
+    }
+
+    public List<Stock> getStocksList() {
+        return stocksList;
+    }
+
+    public void addStock(Stock stock) {
+        stocksList.add(stock);
     }
 }
