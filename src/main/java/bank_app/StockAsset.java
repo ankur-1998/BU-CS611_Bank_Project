@@ -13,6 +13,10 @@ public class StockAsset {
         return stock;
     }
 
+    public String getStockSymbol() {
+        return stock.getSymbol();
+    }
+
     public int getQuantity() {
         return quantity;
     }

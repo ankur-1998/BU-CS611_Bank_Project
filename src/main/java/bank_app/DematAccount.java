@@ -4,12 +4,12 @@ package bank_app;
 // This class represents a demat account.
 public class DematAccount extends Account {
     
-    private List<StockAsset> stockAssets;
+    private HashMap<String, StockAsset> stockAssets;
 
     public DematAccount() {
         super();
         accountType = "Demat";
-        stockAssets = new ArrayList<StockAsset>();
+        stockAssets = new HashMap<String, StockAsset>();
     }
 
     public double getWithdrawalLimit() {
@@ -20,4 +20,20 @@ public class DematAccount extends Account {
         System.out.println("You cannot withdraw from a demat account.");
         return 1;
     }
+
+    public StockAsset getStockAssets(String stockSymbol) {
+        StockAsset stockAsset = stockAssets.get(stockSymbol);
+        return stockAsset;
+    }
+
+    public void addStockAsset(StockAsset stockAsset) {
+        StockAsset existingStockAsset = stockAssets.get(stockAsset.getStockSymbol());
+        if (existingStockAsset != null) {
+            existingStockAsset.setQuantity(existingStockAsset.getQuantity() + stockAsset.getQuantity());
+        } else {
+            stockAssets.put(stockAsset.getStockSymbol(), stockAsset);
+        }
+    }
+
+
 }

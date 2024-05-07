@@ -103,8 +103,6 @@ public final class BankController {
         return ret_value;
     }
 
-
-
     public void deposit(Account account, double amount) {
         account.deposit(amount);
     }
@@ -173,6 +171,11 @@ public final class BankController {
     public void openManagerOverviewPage() {
         ManagerOverviewPage managerOverviewPage = new ManagerOverviewPage();
         atmView.updatePanel(managerOverviewPage);
+    }
+
+    public void openBuyStocksPage(Account account) {
+        BuyStocksPage buyOrSellStocksPage = new BuyStocksPage(account);
+        atmView.updatePanel(buyOrSellStocksPage);
     }
 
     public void signOut() {

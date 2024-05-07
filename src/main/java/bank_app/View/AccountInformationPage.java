@@ -19,12 +19,9 @@ public class AccountInformationPage extends ATMPage {
             simpleAccountView();
         } else if(accountType.equals("Loan")){
             loanAccountView();
+        } else if(accountType.equals("Demat")){
+            dematAccountView();
         }
-        // } else if(accountType.equals("Loan")){
-        //     loanAccountView(balance);
-        // } else if(accountType.equals("Demat")){
-        //     dematAccountView(balance);
-        // }
     }
 
     private void simpleAccountView(){
@@ -140,6 +137,90 @@ public class AccountInformationPage extends ATMPage {
         //     bankController.openPayLoanPage(account);
         // });
         // super.add(payLoanButton, gbc);
+
+        // Back Button
+        gbc.gridx = 0;
+        gbc.gridy = ++row;
+        JButton backButton = new JButton("Back");
+        backButton.addActionListener(e -> {
+            bankController.openCustomerOverviewPage();
+        });
+        super.add(backButton, gbc);
+
+        gbc.gridx = 0;
+        gbc.gridy = ++row;
+        super.add(new JLabel("Transactions"), gbc);
+    }
+
+    public void dematAccountView() {
+        String accountType = account.getAccountType();
+
+        System.out.println("Account Type: " + accountType + " view created");
+
+        super.setLayout(new GridBagLayout());
+
+        GridBagConstraints gbc = new GridBagConstraints();
+        gbc.fill = GridBagConstraints.HORIZONTAL;
+        gbc.insets = new Insets(5, 4, 5, 4);
+
+        int row = 0;
+
+        gbc.gridx = 0;
+        gbc.gridy = row;
+        super.add(new JLabel(accountType + " Account"), gbc);
+
+        gbc.gridx = 0;
+        gbc.gridy = ++row;
+        super.add(new JLabel("Account Number: " + this.account.getAccountNumber()), gbc);
+
+        gbc.gridx = 0;
+        gbc.gridy = ++row;
+        super.add(new JLabel("Balance: " + account.getBalance()), gbc);
+
+        // Deposit Button
+        gbc.gridx = 0;
+        gbc.gridy = ++row;
+        JButton depositButton = new JButton("Deposit");
+        depositButton.addActionListener(e -> {
+            bankController.openDepositPage(account);
+        });
+        super.add(depositButton, gbc);
+
+        // Withdraw Button
+        gbc.gridx = 0;
+        gbc.gridy = ++row;
+        JButton withdrawButton = new JButton("Withdraw");
+        withdrawButton.addActionListener(e -> {
+            bankController.openWithdrawPage(account);
+        });
+        super.add(withdrawButton, gbc);
+
+        // Buy Stock Button
+        gbc.gridx = 0;
+        gbc.gridy = ++row;
+        JButton buyOrSellStockButton = new JButton("Buy Stocks");
+        buyOrSellStockButton.addActionListener(e -> {
+            bankController.openBuyStocksPage(account);
+        });
+        super.add(buyOrSellStockButton, gbc);
+
+        // Sell Stock Button
+        gbc.gridx = 0;
+        gbc.gridy = ++row;
+        JButton sellStockButton = new JButton("Sell Stock");
+        sellStockButton.addActionListener(e -> {
+            // bankController.openSellStocksPage(account);
+        });
+        super.add(sellStockButton, gbc);
+
+        // View Stock Button
+        gbc.gridx = 0;
+        gbc.gridy = ++row;
+        JButton viewStockButton = new JButton("View Stocks");
+        viewStockButton.addActionListener(e -> {
+            // bankController.openViewStocksPage(account);
+        });
+        super.add(viewStockButton, gbc);
 
         // Back Button
         gbc.gridx = 0;

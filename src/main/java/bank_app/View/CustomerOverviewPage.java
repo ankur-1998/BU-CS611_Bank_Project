@@ -8,8 +8,6 @@ import javax.swing.*;
 public class CustomerOverviewPage extends ATMPage {
 
     Customer customer;
-    
-    JLabel blankLabel;
 
     public CustomerOverviewPage() {
         System.out.println("CustomeOverviewPage created");
@@ -52,7 +50,7 @@ public class CustomerOverviewPage extends ATMPage {
                 int canOpen = bankController.openAccount("Checking");
                 if (canOpen == 2){
                     System.out.println("Not Eligible for Checking Account");
-                    blankLabel.setText("Not Eligible for Checking Account");
+                    JOptionPane.showMessageDialog(null, "Not Eligible for Checking Account");
                 }
                 System.out.println("Checking Account Opened : " + canOpen);
                 bankController.openCustomerOverviewPage();
@@ -75,7 +73,7 @@ public class CustomerOverviewPage extends ATMPage {
                 int canOpen = bankController.openAccount("Saving");
                 if (canOpen == 2){
                     System.out.println("Not Eligible for Saving Account");
-                    blankLabel.setText("Not Eligible for Saving Account");
+                    JOptionPane.showMessageDialog(null, "Not Eligible for Saving Account");
                 }
                 System.out.println("Opened Saving Account : " + canOpen);
                 bankController.openCustomerOverviewPage();
@@ -106,13 +104,17 @@ public class CustomerOverviewPage extends ATMPage {
         JButton dematAccountButton = new JButton(dematAccountText);
         dematAccountButton.addActionListener(e -> {
             System.out.println("Demat Account Button Clicked");
-            if(hasCheckingAccount){
+            if(hasDematAccount){
                 System.out.println("View Demat Account");
+                bankController.openAccountInformationPage(customer.getDematAccount());
             }else {
                 int canOpen = bankController.openAccount("Demat");
                 if (canOpen == 2){
-                    blankLabel.setText("Not Eligible for Demat Account");
+                    JOptionPane.showMessageDialog(null, "Not Eligible for Demat Account");
+                    return;
                 }
+                System.out.println("Opened Demat Account : " + canOpen);
+                bankController.openCustomerOverviewPage();
             }
         });
         super.add(dematAccountButton, gbc);
@@ -133,11 +135,5 @@ public class CustomerOverviewPage extends ATMPage {
             }
         });
         super.add(collateralAccountButton, gbc);
-
-        // Add blank label for errors
-        gbc.gridx = 0;
-        gbc.gridy = ++row;
-        blankLabel = new JLabel("");
-        super.add(blankLabel, gbc);
     }
 }
