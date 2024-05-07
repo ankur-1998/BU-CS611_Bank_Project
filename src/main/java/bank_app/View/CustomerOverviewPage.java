@@ -53,6 +53,7 @@ public class CustomerOverviewPage extends ATMPage {
                     JOptionPane.showMessageDialog(null, "Not Eligible for Checking Account");
                 }
                 System.out.println("Checking Account Opened : " + canOpen);
+                JOptionPane.showMessageDialog(null, "Checking Account Opened Successfully");
                 bankController.openCustomerOverviewPage();
             }
             
@@ -76,6 +77,7 @@ public class CustomerOverviewPage extends ATMPage {
                     JOptionPane.showMessageDialog(null, "Not Eligible for Saving Account");
                 }
                 System.out.println("Opened Saving Account : " + canOpen);
+                JOptionPane.showMessageDialog(null, "Saving Account Opened Successfully");
                 bankController.openCustomerOverviewPage();
             }
         });
@@ -92,6 +94,12 @@ public class CustomerOverviewPage extends ATMPage {
                 System.out.println("View Loan Information");
                 bankController.openAccountInformationPage(customer.getLoanAccount());
             } else {
+                Customer customer = bankController.getCurrentCustomer();
+                Collateral collateral = customer.getCollateral();
+                if (collateral == null){
+                    JOptionPane.showMessageDialog(null, "Please give collateral first");
+                    return;
+                }
                 bankController.openNewLoanAccountPage(customer);
             }
         });
@@ -114,6 +122,7 @@ public class CustomerOverviewPage extends ATMPage {
                     return;
                 }
                 System.out.println("Opened Demat Account : " + canOpen);
+                JOptionPane.showMessageDialog(null, "Demat Account Opened Successfully");
                 bankController.openCustomerOverviewPage();
             }
         });
@@ -135,5 +144,15 @@ public class CustomerOverviewPage extends ATMPage {
             }
         });
         super.add(collateralAccountButton, gbc);
+
+        gbc.gridx = 0;
+        gbc.gridy = ++row;
+        JButton btnSignOut = new JButton("Sign Out");
+        btnSignOut.addActionListener(e -> {
+            System.out.println("Sign Out Button Clicked");
+            bankController.signOut();
+        });
+        super.add(btnSignOut, gbc);
+
     }
 }

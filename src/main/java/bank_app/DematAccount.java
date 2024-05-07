@@ -35,5 +35,19 @@ public class DematAccount extends Account {
         }
     }
 
+    public void removeStockAsset(StockAsset stockAsset) {
+        StockAsset existingStockAsset = stockAssets.get(stockAsset.getStockSymbol());
+        if (existingStockAsset != null) {
+            existingStockAsset.setQuantity(existingStockAsset.getQuantity() - stockAsset.getQuantity());
+            if (existingStockAsset.getQuantity() == 0) {
+                stockAssets.remove(stockAsset.getStockSymbol());
+            }
+        }
+    }
+
+    public HashMap<String, StockAsset> getStockAssets() {
+        return stockAssets;
+    }
+
 
 }

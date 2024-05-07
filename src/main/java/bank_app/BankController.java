@@ -182,4 +182,42 @@ public final class BankController {
         currentProfile = null;
         openWelcomePage();
     }
+
+    public int buyStocks(DematAccount account, String stockSymbol, int quantity) {
+        int ret_value = 0;
+        
+        Stock stock = bank.getStock(stockSymbol);
+        if (stock == null) {
+            System.out.println("Stock not found");
+            return 1;
+        }
+        StockAsset stockAsset = new StockAsset(stock, quantity);
+        account.addStockAsset(stockAsset);
+        return ret_value;
+    }
+
+    public void openViewStocksPage(DematAccount account) {
+        ViewStocksPage viewStocksPage = new ViewStocksPage(account);
+        atmView.updatePanel(viewStocksPage);
+    }
+
+    public void openSellStocksPage(DematAccount account) {
+        SellStocksPage sellStocksPage = new SellStocksPage(account);
+        atmView.updatePanel(sellStocksPage);
+    }
+
+    public int sellStocks(DematAccount account, String stockSymbol, int quantity) {
+        int ret_value = 0;
+        StockAsset stockAsset = account.getStockAssets(stockSymbol);
+        if (stockAsset == null) {
+            System.out.println("Stock not found");
+            return 1;
+        }
+        if (stockAsset.getQuantity() < quantity) {
+            System.out.println("Not enough stocks to sell");
+            return 1;
+        }
+        stockAsset.setQuantity(stockAsset.getQuantity() - quantity);
+        return ret_value;
+    }
 }

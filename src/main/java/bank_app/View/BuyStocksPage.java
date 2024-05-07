@@ -86,14 +86,39 @@ public class BuyStocksPage extends ATMPage {
         addButton.addActionListener(e -> {
             String stockName = (String) stockNameField.getSelectedItem();
             String quantityText = quantityField.getText();
-            int quantity;
+
+            Stock stock = null;
+            for (Stock s : this.stock) {
+                if (s.getSymbol().equals(stockName)) {
+                    stock = s;
+                }
+            }
+
+            double stockPrice = stock.getPrice();
+
+            if (stockName.equals("")) {
+                JOptionPane.showMessageDialog(this, "Please select a stock.");
+            }
+
+            double withdrawableBalance = account.getBalance();
+            double total;
+
+            int quantity = 0;
             if (quantityText.equals("")) {
-                quantityText = "0";
+                JOptionPane.showMessageDialog(this, "Please enter a valid quantity.");
             } else {
                 quantity = Integer.parseInt(quantityText);
+                total = stockPrice * quantity;
+                if (quantity <= 0) {
+                    JOptionPane.showMessageDialog(this, "Please enter a positive quantity.");
+                } else if (total > withdrawableBalance) {
+                    JOptionPane.showMessageDialog(this, "Insufficient balance.");
+                } else {
+                    System.out.println("Buy Stock: " + stockName + " Quantity: " + quantityText);
+                    bankController.buyStocks((DematAccount)account, stockName, quantity);
+                    bankController.openAccountInformationPage(account);
+                }
             }
-            System.out.println("Buy Stock: " + stockName + " Quantity: " + quantityText);
-            // bankController.buyOrSellStock(buyOrSell, stockName, quantity);
         });
     }
 }

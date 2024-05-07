@@ -1,6 +1,7 @@
 package bank_app;
+import java.io.Serializable;
 
-public class StockAsset {
+public class StockAsset implements Serializable {
     private Stock stock;
     private int quantity;
 

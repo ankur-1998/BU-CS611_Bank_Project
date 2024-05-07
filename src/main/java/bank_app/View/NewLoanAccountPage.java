@@ -44,6 +44,14 @@ public class NewLoanAccountPage extends ATMPage {
                 JOptionPane.showMessageDialog(this, "Please enter a valid amount.");
                 return;
             }
+            if (amount > customer.getLoanLimit()) {
+                JOptionPane.showMessageDialog(this, "Loan amount exceeds limit.");
+                return;
+            }
+            if (amount <= 0) {
+                JOptionPane.showMessageDialog(this, "Loan amount must be greater than 0.");
+                return;
+            }
             int ret = customer.getLoan(amount);
             if (ret == 0) {
                 JOptionPane.showMessageDialog(this, "Loan request successful.");

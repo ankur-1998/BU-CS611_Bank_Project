@@ -88,6 +88,15 @@ public class Bank implements Serializable {
         return stocksList;
     }
 
+    public Stock getStock(String stockSymbol) {
+        for (Stock stock : stocksList) {
+            if (stock.getSymbol().equals(stockSymbol)) {
+                return stock;
+            }
+        }
+        return null;
+    }
+
     public void addStock(Stock stock) {
         stocksList.add(stock);
     }

@@ -10,11 +10,14 @@
 - [x] Loan Account open
 - [x] Collateral
 - [x] Manager Stock View and Add
-- [ ] Form Validation
+- [x] Stocks
+- [x] Buy Stocks
+- [x] Sell Stocks
+- [ ] Form Validation(Testing Required)
 - [ ] Currency
-- [ ] Transactions
-- [ ] Stocks
+- [ ] Transactions List
 - [ ] Manager Transaction View
+- [ ] DateObserver
 
 
 ## Patterns

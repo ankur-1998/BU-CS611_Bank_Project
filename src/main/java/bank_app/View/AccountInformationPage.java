@@ -194,12 +194,24 @@ public class AccountInformationPage extends ATMPage {
             bankController.openWithdrawPage(account);
         });
         super.add(withdrawButton, gbc);
-
         // Buy Stock Button
         gbc.gridx = 0;
         gbc.gridy = ++row;
         JButton buyOrSellStockButton = new JButton("Buy Stocks");
         buyOrSellStockButton.addActionListener(e -> {
+            Customer customer = BankController.getInstance().getCurrentCustomer();
+            SavingAccount savingAccount = customer.getSavingAccount();
+            boolean check = false;
+            if (savingAccount != null) {
+                double savingAccountBalance = savingAccount.getBalance();
+                if (savingAccountBalance > Constants.MIN_BALANCE_FOR_DEMAT_TRANS) {
+                    check = true;
+                }
+            }
+            if (!check) {
+                JOptionPane.showMessageDialog(null, "Insufficient Balance in Saving Account");
+                return;
+            }
             bankController.openBuyStocksPage(account);
         });
         super.add(buyOrSellStockButton, gbc);
@@ -209,7 +221,7 @@ public class AccountInformationPage extends ATMPage {
         gbc.gridy = ++row;
         JButton sellStockButton = new JButton("Sell Stock");
         sellStockButton.addActionListener(e -> {
-            // bankController.openSellStocksPage(account);
+            bankController.openSellStocksPage((DematAccount)account);
         });
         super.add(sellStockButton, gbc);
 
@@ -218,7 +230,7 @@ public class AccountInformationPage extends ATMPage {
         gbc.gridy = ++row;
         JButton viewStockButton = new JButton("View Stocks");
         viewStockButton.addActionListener(e -> {
-            // bankController.openViewStocksPage(account);
+            bankController.openViewStocksPage((DematAccount)account);
         });
         super.add(viewStockButton, gbc);
 
