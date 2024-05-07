@@ -23,6 +23,7 @@ password: admin
 - [ ] Manager Transaction View
 - [ ] Transfer Money
 - [ ] DateObserver
+- [ ] Withdraw From Loan Account
 
 ## Rules
 - 5000 minimum balance in savings account to open a demat account

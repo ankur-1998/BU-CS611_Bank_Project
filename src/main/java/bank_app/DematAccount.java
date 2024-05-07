@@ -33,6 +33,11 @@ public class DematAccount extends Account {
         } else {
             stockAssets.put(stockAsset.getStockSymbol(), stockAsset);
         }
+        String stockSymbol = stockAsset.getStock().getSymbol();
+        int stockQuantity = stockAsset.getQuantity();
+        double stockPrice = stockAsset.getStock().getPrice();
+        double transactionAmount = stockQuantity * stockPrice;
+        addTransaction("Buy Stock", transactionAmount, "Bought " + stockQuantity + " shares of " + stockSymbol);
     }
 
     public void removeStockAsset(StockAsset stockAsset) {
@@ -42,6 +47,11 @@ public class DematAccount extends Account {
             if (existingStockAsset.getQuantity() == 0) {
                 stockAssets.remove(stockAsset.getStockSymbol());
             }
+            String stockSymbol = stockAsset.getStock().getSymbol();
+            int stockQuantity = stockAsset.getQuantity();
+            double stockPrice = stockAsset.getStock().getPrice();
+            double transactionAmount = stockQuantity * stockPrice;
+            addTransaction("Sell Stock", transactionAmount, "Sold " + stockQuantity + " shares of " + stockSymbol);
         }
     }
 

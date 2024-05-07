@@ -220,4 +220,11 @@ public final class BankController {
         stockAsset.setQuantity(stockAsset.getQuantity() - quantity);
         return ret_value;
     }
+
+    public TransactionIterator getTodayTransactions() {
+        Date today = Date.getInstance();
+        List<Transaction> transactions = bank.getTransactions(today);
+        TransactionIterator transactionIterator = new TransactionIterator(transactions);
+        return transactionIterator;
+    }
 }

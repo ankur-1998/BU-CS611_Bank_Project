@@ -17,6 +17,7 @@ public class CheckingAccount extends Account {
             return 1;
         }
         balance -= amount;
+        addTransaction("Withdraw", amount, "Cash Withdraw at ATM");
         return 0;
     }
 

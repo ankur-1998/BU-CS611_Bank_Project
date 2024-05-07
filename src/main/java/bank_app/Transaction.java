@@ -7,10 +7,10 @@ public class Transaction implements Serializable {
 
     private String type;
     private double amount;
-    private String date;
+    private Date date;
     private String description;
 
-    public Transaction(String type, double amount, String date, String description) {
+    public Transaction(String type, double amount, Date date, String description) {
         this.type = type;
         this.amount = amount;
         this.date = date;
@@ -24,11 +24,7 @@ public class Transaction implements Serializable {
     public double getAmount() {
         return amount;
     }
-
-    public String getDate() {
-        return date;
-    }
-
+    
     public String getDescription() {
         return description;
     }
@@ -41,7 +37,7 @@ public class Transaction implements Serializable {
         this.amount = amount;
     }
 
-    public void setDate(String date) {
+    public void setDate(Date date) {
         this.date = date;
     }
 
@@ -51,6 +47,10 @@ public class Transaction implements Serializable {
 
     public String toString() {
         return date + " : " + type + ", Amount: " + amount;
+    }
+
+    public Date getDate() {
+        return date;
     }
     
 }

@@ -18,10 +18,6 @@ public abstract class Account implements Serializable, Withdrawable{
         return transactions;
     }
 
-    public void addTransaction(Transaction transaction) {
-        transactions.add(transaction);
-    }
-
     Account() {
         balance = 0;
         accountNumber = Bank.getInstance().getAccountsMap().size() + 1;
@@ -37,6 +33,13 @@ public abstract class Account implements Serializable, Withdrawable{
 
     public void deposit(double amount) {
         balance += amount;
+        addTransaction("Deposit", amount, "Cash Deposit at ATM");
     }
 
+    public void addTransaction(String type, double amount, String description) {
+        Date date = Date.getInstance();
+        Transaction transaction = new Transaction(type, amount, date, description);
+        Bank.getInstance().addTransaction(transaction);
+        transactions.add(transaction);
+    }
 }

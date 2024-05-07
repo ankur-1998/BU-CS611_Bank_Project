@@ -14,7 +14,7 @@ public class Date {
 
     List<DateObserver> observers = new ArrayList<>();
 
-    public Date(int day, int month, int year) {
+    private Date(int day, int month, int year) {
         if (day < 1 || day > 31) {
             throw new IllegalArgumentException("Invalid day");
         }
@@ -27,6 +27,10 @@ public class Date {
         this.day = day;
         this.month = month;
         this.year = year;
+    }
+
+    public static Date getInstance() {
+        return new Date(1, 1, 2020);
     }
 
     public void addObserver(DateObserver observer) {

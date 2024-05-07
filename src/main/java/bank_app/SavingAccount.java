@@ -34,6 +34,7 @@ public class SavingAccount extends Account implements DateObserver {
             return 1;
         }
         balance -= amount;
+        addTransaction("Withdraw", amount, "Cash Withdrawal at ATM");
         return 0;
     }
 
