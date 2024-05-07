@@ -24,6 +24,10 @@ password: admin
 - [ ] Transfer Money between Accounts
 - [ ] DateObserver
 - [ ] Form Validation(Testing Required)
+- [ ] Manager Lookup Customer View
+- [ ] Fee
+- [ ] Cannot Deposit in Demat Account
+- [ ] Positions in Stocks
 
 
 ## Rules
@@ -40,7 +44,7 @@ password: admin
 - [x] Factory
 - [x] Abstract Factory
 - [ ] Observer
-- [ ] Strategy
+- [x] Strategy
 - [x] Proxy
 - [X] MVC
 - [X] Iterator
