@@ -37,7 +37,8 @@ public class DematAccount extends Account {
         int stockQuantity = stockAsset.getQuantity();
         double stockPrice = stockAsset.getStock().getPrice();
         double transactionAmount = stockQuantity * stockPrice;
-        addTransaction("Buy Stock", transactionAmount, "Bought " + stockQuantity + " shares of " + stockSymbol);
+        StockTransaction stockTransaction = new StockTransaction("Buy Stock", transactionAmount, Date.getInstance(), "Bought " + stockQuantity + " shares of " + stockSymbol, stockSymbol, stockQuantity);
+        addTransaction(stockTransaction);
     }
 
     public void removeStockAsset(StockAsset stockAsset) {
@@ -51,7 +52,8 @@ public class DematAccount extends Account {
             int stockQuantity = stockAsset.getQuantity();
             double stockPrice = stockAsset.getStock().getPrice();
             double transactionAmount = stockQuantity * stockPrice;
-            addTransaction("Sell Stock", transactionAmount, "Sold " + stockQuantity + " shares of " + stockSymbol);
+            StockTransaction stockTransaction = new StockTransaction("Sell Stock", transactionAmount, Date.getInstance(), "Sold " + stockQuantity + " shares of " + stockSymbol, stockSymbol, stockQuantity);
+            addTransaction(stockTransaction);
         }
     }
 
