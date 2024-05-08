@@ -26,8 +26,8 @@ password: admin
 - [x] Fee
 - [x] DateObserver(Interest Calculation)
 - [x] Positions in Stocks
+- [x] Manager Transaction View
 - [ ] Currency Conversion in Deposit and Withdraw
-- [ ] Manager Transaction View
 - [ ] Manager Lookup Customer View
 
 
