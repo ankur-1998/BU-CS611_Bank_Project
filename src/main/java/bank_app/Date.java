@@ -1,18 +1,16 @@
 package bank_app;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.io.Serializable;
+
 
 // This class will be used to represent dates.
 // This will be used to implement Observer pattern.
 // Everyone will watch the date to update their information.
-public class Date {
+public class Date implements Serializable, Prototype<Date> {
 
     private int day;
     private int month;
     private int year;
-
-    List<DateObserver> observers = new ArrayList<>();
 
     public Date(int day, int month, int year) {
         if (day < 1 || day > 31) {
@@ -29,8 +27,15 @@ public class Date {
         this.year = year;
     }
 
-    public void addObserver(DateObserver observer) {
-        observers.add(observer);
+    public Date(Date date) {
+        this.day = date.day;
+        this.month = date.month;
+        this.year = date.year;
+    }
+
+    public Date clone(Date date) {
+        Date dateOut = new Date(date.day, date.month, date.year);
+        return dateOut;
     }
 
     public int getDay() {
@@ -50,19 +55,9 @@ public class Date {
         return day + "/" + month + "/" + year;
     }
 
-    public void incrementDay() {
-        day++;
-        if (day > 31) {
-            day = 1;
-            month++;
-            if (month > 12) {
-                month = 1;
-                year++;
-            }
-        }
-        for (DateObserver observer : observers) {
-            observer.updateDate();
-        }
+    public static Date fromString(String date) {
+        String[] dateParts = date.split("/");
+        return new Date(Integer.parseInt(dateParts[0]), Integer.parseInt(dateParts[1]), Integer.parseInt(dateParts[2]));
     }
     
 }

@@ -1,15 +1,12 @@
 package bank_app;
 
+import java.io.Serializable;
 
 // This class represents a fee that can be charged to an account.
-public class Fee {
-    private double fee;
-    private String description;
-    
-    public Fee(double fee, String description) {
-        this.fee = fee;
-        this.description = description;
-    }
+public abstract class Fee implements Serializable {
+    protected double fee;
+    protected String description;
+    protected String type;
     
     public double getFee() {
         return fee;
@@ -17,5 +14,9 @@ public class Fee {
     
     public String getDescription() {
         return description;
+    }
+
+    public String getType() {
+        return type;
     }
 }
