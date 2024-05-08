@@ -8,7 +8,7 @@ import java.io.Serializable;
 // This class will be used to represent dates.
 // This will be used to implement Observer pattern.
 // Everyone will watch the date to update their information.
-public class Date implements Serializable {
+public class Date implements Serializable, Prototype<Date> {
 
     private int day;
     private int month;
@@ -27,6 +27,11 @@ public class Date implements Serializable {
         this.day = day;
         this.month = month;
         this.year = year;
+    }
+
+    public Date clone(Date date) {
+        Date dateOut = new Date(date.day, date.month, date.year);
+        return dateOut;
     }
 
     public int getDay() {

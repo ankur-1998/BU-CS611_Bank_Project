@@ -27,11 +27,11 @@ password: admin
 - [x] DateObserver(Interest Calculation)
 - [ ] Currency Conversion in Deposit and Withdraw
 - [ ] Manager Transaction View
-- [ ] Form Validation(Testing Required)
 - [ ] Manager Lookup Customer View
 - [ ] Positions in Stocks
 
 ## Not Priority
+- [ ] Form Validation(Testing Required)
 - [ ] Manager Edit stock price
 - [ ] Manager Remove/Disable Stock
 - [ ] Close Account
@@ -51,12 +51,11 @@ password: admin
 
 
 ## Patterns
-- [x] Singleton
-- [x] Factory
-- [x] Abstract Factory
-- [x] Observer
-- [x] Strategy
-- [x] Proxy
-- [X] MVC
-- [X] Iterator
-- [X] Prototype
+- [x] Singleton - Bank
+- [x] Factory - CustomerFactory
+- [x] Abstract Factory - AccountFactory
+- [x] Observer - DateObserver
+- [x] Proxy - BankProxy
+- [X] MVC - ATMView
+- [X] Iterator - TransactionIterator
+- [X] Prototype - Date
