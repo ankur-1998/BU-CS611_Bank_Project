@@ -19,37 +19,26 @@ password: admin
 - [x] Sell Stocks
 - [x] Transactions List
 - [x] Withdraw From Loan and Demat Account
+- [x] Cannot Deposit in Demat Account
+- [x] Transfer Money between Accounts
 - [ ] Currency Conversion in Deposit and Withdraw
 - [ ] Manager Transaction View
-- [ ] Transfer Money between Accounts
-- [ ] DateObserver
+- [ ] DateObserver(Interest Calculation)
 - [ ] Form Validation(Testing Required)
 - [ ] Manager Lookup Customer View
 - [ ] Fee
-- [ ] Cannot Deposit in Demat Account
 - [ ] Positions in Stocks
+- [ ] Manager No same stock name
+- [ ] Demat Account withdraw when buying stocks
 
 
-**Manager**
-- [ ] Get daily report on transactions for that day
-- [ ] Look up a particular user transactions or all customers transactions
-- [ ] Change price of existing stock
-- [ ] Don't allow Bank manager to add the same stock name again
-- [ ] Remove/Disable an existing stock, but the manager does it then the people who are holding that stock can still sell it (not sure what price you should take for selling - maybe price when manager disabled that stock)
-- [ ] Implement Fee on withdrawal transactions, opening and closing a bank account
-- [ ] Simulate Date in the transaction / or allow the manager to change the date for the bank system manually - This will help in calculating interests accordingly
-- [ ] Pay interest on savings account
-- [ ] Charge interest on loan amount
-
-**User**
-- [ ] Deposit Multiple Currencies - atleast three
-- [ ] Balance of Stock account didn't change after buying a stock and even selling it
-- [ ] In the Trading account, the Customer can see their current open positions, Realized and unrealized profits
-- [ ] In User Login, Phone text field - Add a logic that only numbers can be added in the Phone text field
-- [ ] Should we provide feature to user to close an account?
-- [ ] Repay the loan - Update Loan Amount
-- [ ] Multiple Loans not possible
-- [ ] Change collateral - Only one collateral at a time
+## Not Priority
+- [ ] Manager Edit stock price
+- [ ] Manager Remove/Disable Stock
+- [ ] Close Account
+- [ ] Repay Loan
+- [ ] Multiple Loans
+- [ ] Change collateral
 
 
 ## Rules
