@@ -24,9 +24,9 @@ password: admin
 - [x] Demat Account withdraw when buying stocks
 - [x] Manager No same stock name
 - [x] Fee
+- [x] DateObserver(Interest Calculation)
 - [ ] Currency Conversion in Deposit and Withdraw
 - [ ] Manager Transaction View
-- [ ] DateObserver(Interest Calculation)
 - [ ] Form Validation(Testing Required)
 - [ ] Manager Lookup Customer View
 - [ ] Positions in Stocks
@@ -54,8 +54,9 @@ password: admin
 - [x] Singleton
 - [x] Factory
 - [x] Abstract Factory
-- [ ] Observer
+- [x] Observer
 - [x] Strategy
 - [x] Proxy
 - [X] MVC
 - [X] Iterator
+- [X] Prototype
