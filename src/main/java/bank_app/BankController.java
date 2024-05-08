@@ -192,6 +192,11 @@ public final class BankController implements Serializable{
         atmView.updatePanel(managerTransactionsViewPage);
     }
 
+    public void openManagerCustomerViewPage() {
+        ManagerCustomerView managerCustomerViewPage = new ManagerCustomerView();
+        atmView.updatePanel(managerCustomerViewPage);
+    }
+
     public void signOut() {
         currentProfile = null;
         openWelcomePage();
