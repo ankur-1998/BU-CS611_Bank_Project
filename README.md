@@ -64,6 +64,7 @@ password: admin
 
 ## Bonus
 1. Auto Change Date
-2. Lots of Design Patterns
-3. Image in GUI
-4. Audio in GUI
+2. Random Stock Price Automatic Change
+3. Lots of Design Patterns
+4. Image in GUI
+5. Audio in GUI

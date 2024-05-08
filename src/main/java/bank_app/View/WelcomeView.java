@@ -1,9 +1,13 @@
 package bank_app.view;
 
 import bank_app.*;
+import bank_app.Image;
 
 import javax.swing.*;
 import java.awt.*;
+// ImageResizer
+
+
 
 public class WelcomeView extends ATMPage {
     
@@ -14,32 +18,54 @@ public class WelcomeView extends ATMPage {
 
         super.setLayout(new GridBagLayout()); // Set GridBagLayout for the super
 
+
         GridBagConstraints gbc = new GridBagConstraints();
         gbc.fill = GridBagConstraints.HORIZONTAL;
         gbc.insets = new Insets(5, 5, 5, 5); // Padding around each component
 
-        // Add Welcome Label
         gbc.gridx = 0;
         gbc.gridy = 0;
+
+        // BufferedImage myPicture;
+        // try {
+        //     myPicture = ImageIO.read(new File(Constants.START_IMAGE_FILE_PATH));
+        //     JLabel picLabel = new JLabel(new ImageIcon(myPicture));
+        //     add(picLabel);
+        //     System.out.println("Image loaded successfully");
+        // } catch (IOException e) {
+        //     System.out.println("Error: Image not found or path is incorrect.");
+        //     e.printStackTrace();
+        // }
+        Image image = new Image(Constants.START_IMAGE_FILE_PATH);
+        add(image);
+
+        AudioPlayer audioPlayer = new AudioPlayer();
+        audioPlayer.playAudio("start");
+
+        // super.removeAll();
+
+        // Add Welcome Label
+
+        gbc.gridy = 1;
 
         JLabel welcomeLabel = new JLabel("Welcome to the Bank");
         super.add(welcomeLabel, gbc);
 
         // Add Login button
-        gbc.gridx = 0;
-        gbc.gridy = 1;
+
+        gbc.gridy = 2;
         JButton jbtLogin = new JButton("Login");
         super.add(jbtLogin, gbc);
 
         // Add Create Account button
-        gbc.gridx = 0;
-        gbc.gridy = 2;
+
+        gbc.gridy = 3;
         JButton jbtCreateAccount = new JButton("Create Account");
         super.add(jbtCreateAccount, gbc);
 
         // Add Exit button
-        gbc.gridx = 0;
-        gbc.gridy = 3;
+
+        gbc.gridy = 4;
         JButton jbtExit = new JButton("Exit");
         super.add(jbtExit, gbc);
 

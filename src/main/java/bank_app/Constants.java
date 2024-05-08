@@ -26,5 +26,10 @@ public final class Constants {
     public static final double USD_EXCHANGE_RATE = 1.00f;
     public static final double EUR_EXCHANGE_RATE = 0.93f;
     public static final double INR_EXCHANGE_RATE = 83.52f;
+
+    public static final String START_AUDIO_FILE_PATH = "./bank_app/audio/start.wav";
+    public static final String START_IMAGE_FILE_PATH = "./bank_app/images/start.jpg";
+
+
     
 }
