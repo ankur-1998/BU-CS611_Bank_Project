@@ -1,7 +1,7 @@
 package bank_app;
 
 // This class represents a loan account.
-public class LoanAccount extends Account {
+public class LoanAccount extends Account implements DateObserver {
     
     double interestRate = Constants.LOAN_ACCOUNT_INTEREST_RATE;
     double loanAmount;
@@ -11,6 +11,7 @@ public class LoanAccount extends Account {
         accountType = "Loan";
         balance = amount;
         loanAmount = amount;
+        CurDate.getInstance().addObserver(this);
     }
 
     public double getLoanAmount() {
@@ -18,7 +19,13 @@ public class LoanAccount extends Account {
     }
 
     public void updateDate() {
-        // Transaction transaction = new Transaction("Interest", balance * interestRate);
+        double difference = loanAmount - balance;
+        if (difference > 0.0f){
+            double interest = difference * interestRate;
+            InterestTransaction interestTransaction = new InterestTransaction(interest, "Interest", CurDate.getInstance(), this);
+            addTransaction(interestTransaction);
+            balance -= interest;
+        }
     }
 
     public int withdraw(double amount) {

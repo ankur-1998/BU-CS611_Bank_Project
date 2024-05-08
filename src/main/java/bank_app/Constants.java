@@ -16,5 +16,7 @@ public final class Constants {
     public static final double LOAN_ACCOUNT_OPEN_FEE = 1000.0f;
 
     public static final double DEMAT_ACCOUNT_TRANSACTION_FEE = 50.0f;
+
+    public static final long DATE_THREAD_SLEEP_TIME = 10000;
     
 }

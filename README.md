@@ -23,12 +23,12 @@ password: admin
 - [x] Transfer Money between Accounts
 - [x] Demat Account withdraw when buying stocks
 - [x] Manager No same stock name
+- [x] Fee
 - [ ] Currency Conversion in Deposit and Withdraw
 - [ ] Manager Transaction View
 - [ ] DateObserver(Interest Calculation)
 - [ ] Form Validation(Testing Required)
 - [ ] Manager Lookup Customer View
-- [ ] Fee
 - [ ] Positions in Stocks
 
 ## Not Priority

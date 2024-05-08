@@ -15,6 +15,7 @@ public final class BankController {
     private BankController() {
         DataManager dataManager = new DataManager();
         dataManager.SaveLoginProfiles(bank.getProfiles());
+        CurDate.getInstance().startTime();
     }
 
     // Add singleton instance

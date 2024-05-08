@@ -17,6 +17,7 @@ public class Bank implements Serializable {
     private Bank() {
         DataManager dataManager = new DataManager();
         profiles = dataManager.GetLoginProfiles();
+        System.out.println("Bank object created.");
         this.setProfileList(profiles);
     }
 

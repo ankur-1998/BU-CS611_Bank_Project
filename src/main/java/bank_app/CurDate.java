@@ -14,7 +14,11 @@ public class CurDate extends Date {
     private int month;
     private int year;
 
-    List<DateObserver> observers = new ArrayList<>();
+    private boolean startedTime = false;
+
+    private List<DateObserver> observers = new ArrayList<>();
+
+    private static CurDate curDateInstance = null;
 
     private CurDate(int day, int month, int year) {
         super(day, month, year);
@@ -32,12 +36,37 @@ public class CurDate extends Date {
         this.year = year;
     }
 
+    public void startTime() {
+        if (!startedTime) {
+            startedTime = true;
+            System.out.println("Starting time");
+            // Create a new thread to increment the day
+            new Thread(() -> {
+                while (true) {
+                    try {
+                        Thread.sleep(Constants.DATE_THREAD_SLEEP_TIME);
+                        CurDate.getInstance().incrementDay();
+                    } catch (InterruptedException e) {
+                        e.printStackTrace();
+                    }
+                }
+            }).start();
+
+        }
+    }
+
     public static CurDate getInstance() {
-        return new CurDate(1, 1, 2020);
+        if (curDateInstance == null) {
+            curDateInstance = new CurDate(1, 1, 2020);
+        }
+        return curDateInstance;
     }
 
     public void addObserver(DateObserver observer) {
-        observers.add(observer);
+        System.out.println("Adding observer");
+        this.observers.add(observer);
+        int length = this.observers.size();
+        System.out.println("Observers: " + length);
     }
 
     public int getDay() {
@@ -58,6 +87,9 @@ public class CurDate extends Date {
     }
 
     public void incrementDay() {
+        System.out.println("Incrementing day");
+        int length = this.observers.size();
+        System.out.println("Observers: " + length);
         day++;
         if (day > 31) {
             day = 1;
@@ -67,7 +99,7 @@ public class CurDate extends Date {
                 year++;
             }
         }
-        for (DateObserver observer : observers) {
+        for (DateObserver observer : this.observers) {
             observer.updateDate();
         }
     }

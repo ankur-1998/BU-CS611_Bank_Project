@@ -11,13 +11,15 @@ public class SavingAccount extends Account implements DateObserver {
     SavingAccount() {
         super();
         accountType = "Saving";
+        CurDate.getInstance().addObserver(this);
     }
 
     public void updateDate() {
-        // Transaction transaction = new Transaction("Interest", balance * interestRate);
-        // TODO: Add transaction to transactions
-
-        balance += balance * interestRate;
+        if (balance > 0.0f){
+            InterestTransaction interestTransaction = new InterestTransaction(balance * interestRate, "Interest", CurDate.getInstance(), this);
+            addTransaction(interestTransaction);
+            balance += balance * interestRate;
+        }
     }
 
     public double getWithdrawalLimit() {
