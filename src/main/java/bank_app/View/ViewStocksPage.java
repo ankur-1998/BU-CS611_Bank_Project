@@ -17,11 +17,9 @@ public class ViewStocksPage extends ATMPage {
 
     public ViewStocksPage(DematAccount account) {
 
-        HashMap<String, StockAsset> stockAssets = account.getStockAssets();
+        HashMap<String, StockAsset> stockAssets = account.getUnrealisedStockAssets();
 
-        int i = 0;
         for (String stockSymbol : stockAssets.keySet()) {
-            i+=1;
             StockAsset stockAsset = stockAssets.get(stockSymbol);
             stockLabels.add(new JLabel(stockSymbol + ": " + stockAsset.getQuantity()));
         }

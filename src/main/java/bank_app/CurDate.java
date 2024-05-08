@@ -2,7 +2,6 @@ package bank_app;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.io.Serializable;
 
 
 // This class will be used to represent dates.

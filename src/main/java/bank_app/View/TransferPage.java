@@ -10,7 +10,6 @@ import java.util.*;
 public class TransferPage extends ATMPage {
     private JLabel amountLabel;
     private JTextField amountField;
-    private JLabel currencyLabel;
     private JLabel toAccountLabel;
     private JLabel transferableAmountLabel;
     private JLabel transferableAmountField;

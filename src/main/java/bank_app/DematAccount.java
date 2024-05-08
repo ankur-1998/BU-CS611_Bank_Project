@@ -4,12 +4,15 @@ package bank_app;
 // This class represents a demat account.
 public class DematAccount extends Account {
     
-    private HashMap<String, StockAsset> stockAssets;
+    private HashMap<String, StockAsset> unrealisedStockAssets;
+    private HashMap<String, StockAsset> realisedStockAssets;
+
 
     public DematAccount() {
         super();
         accountType = "Demat";
-        stockAssets = new HashMap<String, StockAsset>();
+        unrealisedStockAssets = new HashMap<String, StockAsset>();
+        realisedStockAssets = new HashMap<String, StockAsset>();
     }
 
     public double getWithdrawalLimit() {
@@ -37,17 +40,24 @@ public class DematAccount extends Account {
     }
 
     public StockAsset getStockAssets(String stockSymbol) {
-        StockAsset stockAsset = stockAssets.get(stockSymbol);
+        StockAsset stockAsset = unrealisedStockAssets.get(stockSymbol);
         return stockAsset;
     }
 
     public void addStockAsset(StockAsset stockAsset) {
-        StockAsset existingStockAsset = stockAssets.get(stockAsset.getStockSymbol());
+        
+        StockAsset existingStockAsset = unrealisedStockAssets.get(stockAsset.getStockSymbol());
+        double cost = stockAsset.getStock().getPrice() * stockAsset.getQuantity();
         if (existingStockAsset != null) {
+            double currentCost = existingStockAsset.getCost();
             existingStockAsset.setQuantity(existingStockAsset.getQuantity() + stockAsset.getQuantity());
+            existingStockAsset.setCost(currentCost + cost);
         } else {
-            stockAssets.put(stockAsset.getStockSymbol(), stockAsset);
+            stockAsset.setCost(cost);
+            unrealisedStockAssets.put(stockAsset.getStockSymbol(), stockAsset);
         }
+
+        // Create a transaction for the stock purchase
         String stockSymbol = stockAsset.getStock().getSymbol();
         int stockQuantity = stockAsset.getQuantity();
         double stockPrice = stockAsset.getStock().getPrice();
@@ -57,13 +67,34 @@ public class DematAccount extends Account {
     }
 
     public void removeStockAsset(StockAsset stockAsset) {
-        StockAsset existingStockAsset = stockAssets.get(stockAsset.getStockSymbol());
         System.out.println("Selling stock asset: " + stockAsset.getStockSymbol());
+        
+        
+        StockAsset existingStockAsset = unrealisedStockAssets.get(stockAsset.getStockSymbol());
+        
         if (existingStockAsset != null) {
+            int changeQuantity = stockAsset.getQuantity();
+            double changeCost = stockAsset.getStock().getPrice() * changeQuantity;
+            double changeProfit = changeCost - stockAsset.getCost();
+
+            StockAsset realisedStockAsset = realisedStockAssets.get(stockAsset.getStockSymbol());
+
+            if (realisedStockAsset != null) {
+                realisedStockAsset.setQuantity(realisedStockAsset.getQuantity() + changeQuantity);
+                realisedStockAsset.setCost(realisedStockAsset.getCost() + changeCost);
+                realisedStockAsset.setProfit(realisedStockAsset.getProfit() + changeProfit);
+            } else {
+                stockAsset.setCost(changeCost);
+                stockAsset.setProfit(changeProfit);
+                realisedStockAssets.put(stockAsset.getStockSymbol(), stockAsset);
+            }
+
             existingStockAsset.setQuantity(existingStockAsset.getQuantity() - stockAsset.getQuantity());
             if (existingStockAsset.getQuantity() == 0) {
-                stockAssets.remove(stockAsset.getStockSymbol());
+                unrealisedStockAssets.remove(stockAsset.getStockSymbol());
             }
+
+            // Create a transaction for the stock sale
             String stockSymbol = stockAsset.getStock().getSymbol();
             int stockQuantity = stockAsset.getQuantity();
             double stockPrice = stockAsset.getStock().getPrice();
@@ -73,8 +104,8 @@ public class DematAccount extends Account {
         }
     }
 
-    public HashMap<String, StockAsset> getStockAssets() {
-        return stockAssets;
+    public HashMap<String, StockAsset> getUnrealisedStockAssets() {
+        return unrealisedStockAssets;
     }
 
 

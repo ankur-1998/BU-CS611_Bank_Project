@@ -4,8 +4,6 @@ import bank_app.*;
 import javax.swing.*;
 import java.awt.*;
 
-import java.util.List;
-import java.util.ArrayList;
 import java.util.HashMap;
 
 public class SellStocksPage extends ATMPage {
@@ -29,7 +27,7 @@ public class SellStocksPage extends ATMPage {
 
 
     public SellStocksPage(DematAccount account) {
-        stockAssets = account.getStockAssets();
+        stockAssets = account.getUnrealisedStockAssets();
 
         balanceValue = new JLabel(Double.toString(account.getBalance()));
 

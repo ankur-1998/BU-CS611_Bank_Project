@@ -5,7 +5,6 @@ import bank_app.*;
 import javax.swing.*;
 import java.awt.*;
 
-import java.util.*;
 import java.util.List;
 
 public class AccountInformationPage extends ATMPage {
