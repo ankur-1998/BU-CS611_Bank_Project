@@ -34,7 +34,7 @@ password: admin
 
 ## Not Priority
 - [ ] Form Validation(Testing Required)
-- [ ] Manager Edit stock price
+- [ ] Manager Edit stock price(Random Stock Price already implemented)
 - [ ] Manager Remove/Disable Stock
 - [ ] Close Account
 - [ ] Repay Loan
