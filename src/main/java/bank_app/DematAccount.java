@@ -90,6 +90,8 @@ public class DematAccount extends Account {
             }
 
             existingStockAsset.setQuantity(existingStockAsset.getQuantity() - stockAsset.getQuantity());
+            existingStockAsset.setCost(existingStockAsset.getCost() - changeCost);
+            
             if (existingStockAsset.getQuantity() == 0) {
                 unrealisedStockAssets.remove(stockAsset.getStockSymbol());
             }
@@ -106,6 +108,10 @@ public class DematAccount extends Account {
 
     public HashMap<String, StockAsset> getUnrealisedStockAssets() {
         return unrealisedStockAssets;
+    }
+
+    public HashMap<String, StockAsset> getRealisedStockAssets() {
+        return realisedStockAssets;
     }
 
 

@@ -8,11 +8,13 @@ public class ManagerOverviewPage extends ATMPage {
 
     private JButton backButton;
     private JButton viewOrAddStocksButton;
+    private JButton viewTransactionsButton;
 
     public ManagerOverviewPage() {        
 
         backButton = new JButton("Sign Out");
         viewOrAddStocksButton = new JButton("View or Add Stocks");
+        viewTransactionsButton = new JButton("View all Transactions");
 
         backButton.addActionListener(e -> {
             bankController.signOut();
@@ -20,6 +22,10 @@ public class ManagerOverviewPage extends ATMPage {
 
         viewOrAddStocksButton.addActionListener(e -> {
             bankController.openViewAndCreateStocksPage();
+        });
+
+        viewTransactionsButton.addActionListener(e -> {
+            bankController.openManagerTransactionsViewPage();
         });
 
         super.setLayout(new GridBagLayout());
@@ -31,6 +37,7 @@ public class ManagerOverviewPage extends ATMPage {
 
         addCompLine(new JLabel("Manager Overview"));
         addCompLine(viewOrAddStocksButton);
+        addCompLine(viewTransactionsButton);
         addCompLine(backButton);
 
     }

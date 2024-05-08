@@ -4,8 +4,10 @@ import java.util.*;
 
 import bank_app.view.*;
 
+import java.io.Serializable;
+
 // This class will be used to control the bank.
-public final class BankController {
+public final class BankController implements Serializable{
 
     ATMView atmView;
     Bank bank = Bank.getInstance();
@@ -185,6 +187,11 @@ public final class BankController {
         atmView.updatePanel(buyOrSellStocksPage);
     }
 
+    public void openManagerTransactionsViewPage() {
+        ManagerTransactionsView managerTransactionsViewPage = new ManagerTransactionsView();
+        atmView.updatePanel(managerTransactionsViewPage);
+    }
+
     public void signOut() {
         currentProfile = null;
         openWelcomePage();
@@ -198,6 +205,11 @@ public final class BankController {
     public void openSellStocksPage(DematAccount account) {
         SellStocksPage sellStocksPage = new SellStocksPage(account);
         atmView.updatePanel(sellStocksPage);
+    }
+
+    public void openViewPositionsPage(DematAccount account) {
+        ViewPositionsPage viewPositionsPage = new ViewPositionsPage(account);
+        atmView.updatePanel(viewPositionsPage);
     }
 
     

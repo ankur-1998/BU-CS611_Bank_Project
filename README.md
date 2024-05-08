@@ -25,10 +25,11 @@ password: admin
 - [x] Manager No same stock name
 - [x] Fee
 - [x] DateObserver(Interest Calculation)
+- [x] Positions in Stocks
 - [ ] Currency Conversion in Deposit and Withdraw
 - [ ] Manager Transaction View
 - [ ] Manager Lookup Customer View
-- [ ] Positions in Stocks
+
 
 ## Not Priority
 - [ ] Form Validation(Testing Required)

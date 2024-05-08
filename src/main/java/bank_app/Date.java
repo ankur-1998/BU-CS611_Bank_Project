@@ -48,5 +48,10 @@ public class Date implements Serializable, Prototype<Date> {
     public String toString() {
         return day + "/" + month + "/" + year;
     }
+
+    public static Date fromString(String date) {
+        String[] dateParts = date.split("/");
+        return new Date(Integer.parseInt(dateParts[0]), Integer.parseInt(dateParts[1]), Integer.parseInt(dateParts[2]));
+    }
     
 }

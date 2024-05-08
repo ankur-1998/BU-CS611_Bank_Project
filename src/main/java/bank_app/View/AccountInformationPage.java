@@ -283,6 +283,15 @@ public class AccountInformationPage extends ATMPage {
         });
         super.add(viewStockButton, gbc);
 
+        // View Positions Button
+        gbc.gridx = 0;
+        gbc.gridy = ++row;
+        JButton viewPositionsButton = new JButton("View Positions");
+        viewPositionsButton.addActionListener(e -> {
+            bankController.openViewPositionsPage((DematAccount)account);
+        });
+        super.add(viewPositionsButton, gbc);
+
         // Back Button
         gbc.gridx = 0;
         gbc.gridy = ++row;
