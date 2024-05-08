@@ -28,7 +28,7 @@ password: admin
 - [x] Positions in Stocks
 - [x] Manager Transaction View
 - [x] Manager Lookup Customer View
-- [ ] Currency Conversion in Deposit and Withdraw
+- [x] Currency Conversion in Deposit and Withdraw
 
 
 
