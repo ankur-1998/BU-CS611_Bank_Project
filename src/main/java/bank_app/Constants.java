@@ -18,5 +18,13 @@ public final class Constants {
     public static final double DEMAT_ACCOUNT_TRANSACTION_FEE = 50.0f;
 
     public static final long DATE_THREAD_SLEEP_TIME = 10000;
+
+    public static final String[] CURRENCY_NAMES = {"USD", "EUR", "INR"};
+    public static final String[] CURRENCY_SYMBOLS = {"$", "€", "₹"};
+    public static final double[] CURRENCY_EXCHANGE_RATES = {1.00f, 0.93f, 83.52f};
+
+    public static final double USD_EXCHANGE_RATE = 1.00f;
+    public static final double EUR_EXCHANGE_RATE = 0.93f;
+    public static final double INR_EXCHANGE_RATE = 83.52f;
     
 }
