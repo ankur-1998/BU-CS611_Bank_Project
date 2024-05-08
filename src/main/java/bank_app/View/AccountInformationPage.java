@@ -50,7 +50,7 @@ public class AccountInformationPage extends ATMPage {
 
         gbc.gridx = 0;
         gbc.gridy = ++row;
-        super.add(new JLabel("Balance: " + account.getBalance()), gbc);
+        super.add(new JLabel("Withdrawable Balance: " + account.getWithdrawalLimit()), gbc);
 
         // Deposit Button
         gbc.gridx = 0;
@@ -78,6 +78,18 @@ public class AccountInformationPage extends ATMPage {
             withdrawButton.setEnabled(false);
         }
         super.add(withdrawButton, gbc);
+
+        // Transfer Button
+        gbc.gridx = 0;
+        gbc.gridy = ++row;
+        JButton transferButton = new JButton("Transfer");
+        transferButton.addActionListener(e -> {
+            bankController.openTransferPage(account);
+        });
+        if (withdrawLimit <= 0) {
+            transferButton.setEnabled(false);
+        }
+        super.add(transferButton, gbc);
 
         // Back Button
         gbc.gridx = 0;
@@ -142,6 +154,18 @@ public class AccountInformationPage extends ATMPage {
         gbc.gridy = ++row;
         super.add(new JLabel("Collateral Value: " + collateral.getValue()), gbc);
 
+        // Transfer Button
+        gbc.gridx = 0;
+        gbc.gridy = ++row;
+        JButton transferButton = new JButton("Transfer");
+        transferButton.addActionListener(e -> {
+            bankController.openTransferPage(account);
+        });
+        if (account.getWithdrawalLimit() <= 0) {
+            transferButton.setEnabled(false);
+        }
+        super.add(transferButton, gbc);
+
         // // Pay Loan Button
         // gbc.gridx = 0;
         // gbc.gridy = ++row;
@@ -200,23 +224,18 @@ public class AccountInformationPage extends ATMPage {
         gbc.gridy = ++row;
         super.add(new JLabel("Balance: " + account.getBalance()), gbc);
 
-        // Deposit Button
+        // Transfer Button
         gbc.gridx = 0;
         gbc.gridy = ++row;
-        JButton depositButton = new JButton("Deposit");
-        depositButton.addActionListener(e -> {
-            bankController.openDepositPage(account);
+        JButton transferButton = new JButton("Transfer");
+        if (account.getWithdrawalLimit() <= 0) {
+            transferButton.setEnabled(false);
+        }
+        transferButton.addActionListener(e -> {
+            bankController.openTransferPage(account);
         });
-        super.add(depositButton, gbc);
-
-        // Withdraw Button
-        gbc.gridx = 0;
-        gbc.gridy = ++row;
-        JButton withdrawButton = new JButton("Withdraw");
-        withdrawButton.addActionListener(e -> {
-            bankController.openWithdrawPage(account);
-        });
-        super.add(withdrawButton, gbc);
+        super.add(transferButton, gbc);
+        
         // Buy Stock Button
         gbc.gridx = 0;
         gbc.gridy = ++row;

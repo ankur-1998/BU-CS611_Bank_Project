@@ -48,4 +48,23 @@ public abstract class Account implements Serializable, Withdrawable{
         Bank.getInstance().addTransaction(transaction);
         transactions.add(transaction);
     }
+
+    public double transferToAccount(double amount, Account toAccount) {
+        if (amount > getWithdrawalLimit()) {
+            return 0;
+        }
+        else {
+            balance -= amount;
+            TransferTransaction transferTransaction = new TransferTransaction(amount, "Transfer debit " + toAccount.getAccountNumber(), Date.getInstance(), Integer.toString(accountNumber), Integer.toString(toAccount.getAccountNumber()), "Out");
+            addTransaction(transferTransaction);
+            return amount;
+        }
+    }
+
+    public void transferFromAccount(double amount, Account fromAccount) {
+        balance += amount;
+        TransferTransaction transferTransaction = new TransferTransaction(amount, "Transfer credit " + fromAccount.getAccountNumber(), Date.getInstance(), Integer.toString(fromAccount.getAccountNumber()), Integer.toString(accountNumber), "In");
+        addTransaction(transferTransaction);
+    }
+    
 }

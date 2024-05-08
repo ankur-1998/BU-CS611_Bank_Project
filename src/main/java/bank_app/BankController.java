@@ -112,9 +112,15 @@ public final class BankController {
         System.out.println("Withdrawing amount: " + amount);
     }
 
-    public void transfer(Account fromAccount, Account toAccount, double amount) {
-        // fromAccount.transfer(toAccount, amount);
+    public int transfer(Account fromAccount, Account toAccount, double amount) {
+        double getMoney = fromAccount.transferToAccount(amount, toAccount);
+        if (getMoney == 0) {
+            System.out.println("Amount exceeds withdrawal limit");
+            return 1;
+        }
         System.out.println("Transferring amount: " + amount);
+        toAccount.transferFromAccount(getMoney, fromAccount);
+        return 0;
     }
 
     public void openDepositPage(Account account) {
