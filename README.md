@@ -60,3 +60,9 @@ password: admin
 - [X] MVC - ATMView
 - [X] Iterator - TransactionIterator
 - [X] Prototype - Date
+
+## Bonus
+1. Auto Change Date
+2. Lots of Design Patterns
+3. Image in GUI
+4. Audio in GUI

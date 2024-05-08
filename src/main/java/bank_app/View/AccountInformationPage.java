@@ -292,6 +292,12 @@ public class AccountInformationPage extends ATMPage {
         });
         super.add(viewPositionsButton, gbc);
 
+        // // Transfer Button
+        // gbc.gridx = 0;
+        // gbc.gridy = ++row;
+        // JButton transferButton = new JButton("Transfer");
+
+
         // Back Button
         gbc.gridx = 0;
         gbc.gridy = ++row;

@@ -27,6 +27,12 @@ public class Date implements Serializable, Prototype<Date> {
         this.year = year;
     }
 
+    public Date(Date date) {
+        this.day = date.day;
+        this.month = date.month;
+        this.year = date.year;
+    }
+
     public Date clone(Date date) {
         Date dateOut = new Date(date.day, date.month, date.year);
         return dateOut;

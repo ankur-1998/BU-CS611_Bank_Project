@@ -11,7 +11,7 @@ public class Bank implements Serializable {
     private List<Profile> profiles = new ArrayList<Profile>();
     private HashMap<Integer, Customer> customersMap = new HashMap<Integer, Customer>();
     private HashMap<Integer, Account> accountsMap = new HashMap<Integer, Account>();
-    private HashMap<Date, List<Transaction>> transactionsMap = new HashMap<Date, List<Transaction>>();
+    private HashMap<String, List<Transaction>> transactionsMap = new HashMap<String, List<Transaction>>();
     private List<Stock> stocksList = new ArrayList<Stock>();
 
     private Bank() {
@@ -74,19 +74,21 @@ public class Bank implements Serializable {
     }
 
     public void addTransaction(Transaction transaction) {
-        Date transactionDate = transaction.getDate();
+        String transactionDate = transaction.getDate().toString();
         List<Transaction> transactions = transactionsMap.get(transactionDate);
         if (transactions == null) {
             transactions = new ArrayList<Transaction>();
             transactionsMap.put(transactionDate, transactions);
         }
+        transactions.add(transaction);
     }
 
     public List<Transaction> getTransactions(Date transactionDate) {
-        return transactionsMap.get(transactionDate);
+        String transactionDateString = transactionDate.toString();
+        return transactionsMap.get(transactionDateString);
     }
 
-    public HashMap<Date, List<Transaction>> getTransactionsMap() {
+    public HashMap<String, List<Transaction>> getTransactionsMap() {
         return transactionsMap;
     }
 
