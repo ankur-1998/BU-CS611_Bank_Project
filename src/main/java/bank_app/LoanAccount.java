@@ -13,6 +13,10 @@ public class LoanAccount extends Account {
         loanAmount = amount;
     }
 
+    public double getLoanAmount() {
+        return loanAmount;
+    }
+
     public void updateDate() {
         // Transaction transaction = new Transaction("Interest", balance * interestRate);
     }

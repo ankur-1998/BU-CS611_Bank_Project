@@ -45,20 +45,5 @@ public class Date implements Serializable {
     public String toString() {
         return day + "/" + month + "/" + year;
     }
-
-    public void incrementDay() {
-        day++;
-        if (day > 31) {
-            day = 1;
-            month++;
-            if (month > 12) {
-                month = 1;
-                year++;
-            }
-        }
-        for (DateObserver observer : observers) {
-            observer.updateDate();
-        }
-    }
     
 }

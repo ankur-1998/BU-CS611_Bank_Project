@@ -50,6 +50,10 @@ public class AccountInformationPage extends ATMPage {
 
         gbc.gridx = 0;
         gbc.gridy = ++row;
+        super.add(new JLabel("Avaiable Balance: " + account.getBalance()), gbc);
+
+        gbc.gridx = 0;
+        gbc.gridy = ++row;
         super.add(new JLabel("Withdrawable Balance: " + account.getWithdrawalLimit()), gbc);
 
         // Deposit Button
@@ -140,7 +144,11 @@ public class AccountInformationPage extends ATMPage {
 
         gbc.gridx = 0;
         gbc.gridy = ++row;
-        super.add(new JLabel("Loan Amount: " + account.getBalance()), gbc);
+        super.add(new JLabel("Loan Account Balance: " + account.getBalance()), gbc);
+
+        gbc.gridx = 0;
+        gbc.gridy = ++row;
+        super.add(new JLabel("Loan Amount: " + ((LoanAccount)account).getLoanAmount()), gbc);
 
         gbc.gridx = 0;
         gbc.gridy = ++row;

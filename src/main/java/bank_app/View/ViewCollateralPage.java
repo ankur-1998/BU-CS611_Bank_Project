@@ -9,8 +9,7 @@ import java.awt.*;
 public class ViewCollateralPage extends ATMPage {
 
     private JLabel collateralLabel;
-    private JTextField collateralType;
-    private JTextField collateralValue;
+    private JLabel collateralValue;
     private JButton backButton;
 
     public ViewCollateralPage(Customer customer) {
@@ -20,9 +19,8 @@ public class ViewCollateralPage extends ATMPage {
         String type = collateral.getType();
         double value = collateral.getValue();
 
-        collateralLabel = new JLabel("Collateral Type:");
-        collateralType = new JTextField(type, 10);
-        collateralValue = new JTextField(String.valueOf(value), 10);
+        collateralLabel = new JLabel("Collateral Type:" + type, 10);
+        collateralValue = new JLabel("Collateral Value:" + String.valueOf(value), 10);
         backButton = new JButton("Back");
 
         backButton.addActionListener(e -> {
@@ -33,7 +31,6 @@ public class ViewCollateralPage extends ATMPage {
         gbc.fill = GridBagConstraints.HORIZONTAL;
 
         addCompLine(collateralLabel);
-        addCompLine(collateralType);
         addCompLine(collateralValue);
         addCompLine(backButton);
     }
