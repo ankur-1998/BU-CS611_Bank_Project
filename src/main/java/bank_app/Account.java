@@ -33,12 +33,12 @@ public abstract class Account implements Serializable, Withdrawable{
 
     public void deposit(double amount) {
         balance += amount;
-        DepositTransaction depositTransaction = new DepositTransaction(amount, "Cash Deposit at ATM", Date.getInstance());
+        DepositTransaction depositTransaction = new DepositTransaction(amount, "Cash Deposit at ATM", CurDate.getInstance());
         addTransaction(depositTransaction);
     }
 
     public void addTransaction(String type, double amount, String description) {
-        Date date = Date.getInstance();
+        Date date = CurDate.getInstance();
         Transaction transaction = new Transaction(type, amount, date, description);
         Bank.getInstance().addTransaction(transaction);
         transactions.add(transaction);
@@ -55,7 +55,7 @@ public abstract class Account implements Serializable, Withdrawable{
         }
         else {
             balance -= amount;
-            TransferTransaction transferTransaction = new TransferTransaction(amount, "Transfer debit " + toAccount.getAccountNumber(), Date.getInstance(), Integer.toString(accountNumber), Integer.toString(toAccount.getAccountNumber()), "Out");
+            TransferTransaction transferTransaction = new TransferTransaction(amount, "Transfer debit " + toAccount.getAccountNumber(), CurDate.getInstance(), Integer.toString(accountNumber), Integer.toString(toAccount.getAccountNumber()), "Out");
             addTransaction(transferTransaction);
             return amount;
         }
@@ -63,8 +63,14 @@ public abstract class Account implements Serializable, Withdrawable{
 
     public void transferFromAccount(double amount, Account fromAccount) {
         balance += amount;
-        TransferTransaction transferTransaction = new TransferTransaction(amount, "Transfer credit " + fromAccount.getAccountNumber(), Date.getInstance(), Integer.toString(fromAccount.getAccountNumber()), Integer.toString(accountNumber), "In");
+        TransferTransaction transferTransaction = new TransferTransaction(amount, "Transfer credit " + fromAccount.getAccountNumber(), CurDate.getInstance(), Integer.toString(fromAccount.getAccountNumber()), Integer.toString(accountNumber), "In");
         addTransaction(transferTransaction);
+    }
+
+    public void chargeFee(Fee fee) {
+        balance -= fee.getFee();
+        FeeTransaction feeTransaction = new FeeTransaction(fee, CurDate.getInstance());
+        addTransaction(feeTransaction);        
     }
     
 }

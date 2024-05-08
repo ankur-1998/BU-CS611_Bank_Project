@@ -34,7 +34,7 @@ public class SavingAccount extends Account implements DateObserver {
             return 1;
         }
         balance -= amount;
-        WithdrawTransaction withdrawTransaction = new WithdrawTransaction(amount, "Cash Withdrawal at ATM", Date.getInstance());
+        WithdrawTransaction withdrawTransaction = new WithdrawTransaction(amount, "Cash Withdrawal at ATM", CurDate.getInstance());
         addTransaction(withdrawTransaction);
         return 0;
     }

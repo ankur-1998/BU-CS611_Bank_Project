@@ -22,7 +22,7 @@ public class LoanAccount extends Account {
             return 1;
         }
         balance -= amount;
-        WithdrawTransaction withdrawTransaction = new WithdrawTransaction(amount, "Cash Withdraw at ATM", Date.getInstance());
+        WithdrawTransaction withdrawTransaction = new WithdrawTransaction(amount, "Cash Withdraw at ATM", CurDate.getInstance());
         addTransaction(withdrawTransaction);
         return 0;
     }
@@ -34,7 +34,7 @@ public class LoanAccount extends Account {
     @Override
     public void deposit(double amount) {
         balance += amount;
-        DepositTransaction depositTransaction = new DepositTransaction(amount, "Cash Deposit at ATM", Date.getInstance());
+        DepositTransaction depositTransaction = new DepositTransaction(amount, "Cash Deposit at ATM", CurDate.getInstance());
         addTransaction(depositTransaction);
     }
 }

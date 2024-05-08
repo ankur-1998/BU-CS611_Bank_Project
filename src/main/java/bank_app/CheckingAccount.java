@@ -17,7 +17,7 @@ public class CheckingAccount extends Account {
             return 1;
         }
         balance -= amount;
-        WithdrawTransaction withdrawTransaction = new WithdrawTransaction(amount, "Cash Withdraw at ATM", Date.getInstance());
+        WithdrawTransaction withdrawTransaction = new WithdrawTransaction(amount, "Cash Withdraw at ATM", CurDate.getInstance());
         addTransaction(withdrawTransaction);
         return 0;
     }

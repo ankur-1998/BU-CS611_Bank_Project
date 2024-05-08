@@ -189,6 +189,17 @@ public final class BankController {
         openWelcomePage();
     }
 
+    public void openViewStocksPage(DematAccount account) {
+        ViewStocksPage viewStocksPage = new ViewStocksPage(account);
+        atmView.updatePanel(viewStocksPage);
+    }
+
+    public void openSellStocksPage(DematAccount account) {
+        SellStocksPage sellStocksPage = new SellStocksPage(account);
+        atmView.updatePanel(sellStocksPage);
+    }
+
+    
     public int buyStocks(DematAccount account, String stockSymbol, int quantity) {
         int ret_value = 0;
         
@@ -198,18 +209,9 @@ public final class BankController {
             return 1;
         }
         StockAsset stockAsset = new StockAsset(stock, quantity);
+        account.deductStockCost(stock.getPrice() * quantity);
         account.addStockAsset(stockAsset);
         return ret_value;
-    }
-
-    public void openViewStocksPage(DematAccount account) {
-        ViewStocksPage viewStocksPage = new ViewStocksPage(account);
-        atmView.updatePanel(viewStocksPage);
-    }
-
-    public void openSellStocksPage(DematAccount account) {
-        SellStocksPage sellStocksPage = new SellStocksPage(account);
-        atmView.updatePanel(sellStocksPage);
     }
 
     public int sellStocks(DematAccount account, String stockSymbol, int quantity) {
@@ -223,14 +225,14 @@ public final class BankController {
             System.out.println("Not enough stocks to sell");
             return 1;
         }
-        // stockAsset.setQuantity(stockAsset.getQuantity() - quantity);
         StockAsset sellStockAsset = new StockAsset(stockAsset.getStock(), quantity);
         account.removeStockAsset(sellStockAsset);
+        account.addStockCost(stockAsset.getStock().getPrice() * quantity);
         return ret_value;
     }
 
     public TransactionIterator getTodayTransactions() {
-        Date today = Date.getInstance();
+        Date today = CurDate.getInstance();
         List<Transaction> transactions = bank.getTransactions(today);
         TransactionIterator transactionIterator = new TransactionIterator(transactions);
         return transactionIterator;

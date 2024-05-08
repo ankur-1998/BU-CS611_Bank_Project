@@ -14,9 +14,7 @@ public class Date implements Serializable {
     private int month;
     private int year;
 
-    List<DateObserver> observers = new ArrayList<>();
-
-    private Date(int day, int month, int year) {
+    public Date(int day, int month, int year) {
         if (day < 1 || day > 31) {
             throw new IllegalArgumentException("Invalid day");
         }
@@ -29,14 +27,6 @@ public class Date implements Serializable {
         this.day = day;
         this.month = month;
         this.year = year;
-    }
-
-    public static Date getInstance() {
-        return new Date(1, 1, 2020);
-    }
-
-    public void addObserver(DateObserver observer) {
-        observers.add(observer);
     }
 
     public int getDay() {

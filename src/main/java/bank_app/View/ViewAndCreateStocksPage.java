@@ -56,7 +56,28 @@ public class ViewAndCreateStocksPage extends ATMPage {
 
         addButton.addActionListener(e -> {
             String stockName = stockNameField.getText();
-            double price = Double.parseDouble(priceField.getText());
+            // Check if stock already exists
+            for (Stock s : stock) {
+                if (s.getSymbol().equals(stockName)) {
+                    JOptionPane.showMessageDialog(null, "Stock already exists", "Error", JOptionPane.ERROR_MESSAGE);
+                    return;
+                }
+            }
+            // double price = Double.parseDouble(priceField.getText());
+            String priceString = priceField.getText();
+            double price = 0;
+            try {
+                price = Double.parseDouble(priceString);
+            } catch (NumberFormatException ex) {
+                System.out.println("Invalid price entered");
+                JOptionPane.showMessageDialog(null, "Invalid price entered", "Error", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+            if (price <= 0) {
+                System.out.println("Price must be positive");
+                JOptionPane.showMessageDialog(null, "Price must be positive", "Error", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
             Stock newStock = new Stock(stockName, price);
             bank.addStock(newStock);
             bankController.openViewAndCreateStocksPage();

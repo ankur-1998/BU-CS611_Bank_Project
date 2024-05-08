@@ -117,6 +117,25 @@ public class NewCustomerView extends ATMPage{
 
             boolean check = username.isEmpty() || password.isEmpty() || name.isEmpty() || address.isEmpty() || phone.isEmpty() || email.isEmpty() || confirmPassword.isEmpty();
 
+            // Check if phone is a number
+            try {
+                Long.parseLong(phone);
+            } catch (NumberFormatException ex) {
+                System.out.println("Phone number must be a number");
+                blankLabel.setText("Phone number must be a number");
+                blankLabel.setForeground(Color.RED);
+                return;
+            }
+
+            // Check if email is valid with email regex
+            if (!email.matches("^[a-zA-Z0-9+_.-]+@[a-zA-Z0-9.-]+$")) {
+                System.out.println("Invalid email");
+                blankLabel.setText("Invalid email");
+                blankLabel.setForeground(Color.RED);
+                return;
+            }
+
+            // Check if password and confirm password match
             if (!password.equals(confirmPassword)) {
                 System.out.println("Passwords do not match");
                 blankLabel.setText("Passwords do not match");

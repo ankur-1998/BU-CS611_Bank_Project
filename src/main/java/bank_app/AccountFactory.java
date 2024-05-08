@@ -54,6 +54,10 @@ public class AccountFactory {
                 customer.setDematAccount(dematAccount);
                 account = dematAccount;
             }
+            if (account != null) {
+                AccountOpenFee accountOpenFee = new AccountOpenFee(account);
+                account.chargeFee(accountOpenFee);
+            }
             Bank bank = Bank.getInstance();
             bank.addAccount(account, account.getAccountNumber());
         }        

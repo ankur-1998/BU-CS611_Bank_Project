@@ -21,6 +21,8 @@ password: admin
 - [x] Withdraw From Loan and Demat Account
 - [x] Cannot Deposit in Demat Account
 - [x] Transfer Money between Accounts
+- [x] Demat Account withdraw when buying stocks
+- [x] Manager No same stock name
 - [ ] Currency Conversion in Deposit and Withdraw
 - [ ] Manager Transaction View
 - [ ] DateObserver(Interest Calculation)
@@ -28,9 +30,6 @@ password: admin
 - [ ] Manager Lookup Customer View
 - [ ] Fee
 - [ ] Positions in Stocks
-- [ ] Manager No same stock name
-- [ ] Demat Account withdraw when buying stocks
-
 
 ## Not Priority
 - [ ] Manager Edit stock price
@@ -48,6 +47,7 @@ password: admin
 - Need Collateral to open a loan account
 - Manager can view all accounts and transactions
 - Manager can add new stocks
+- Negetive balance exist in all accounts only if the Bank withdraws money
 
 
 ## Patterns

@@ -89,6 +89,8 @@ public class Customer extends User implements Serializable, Loanable {
         }
         LoanAccount loanAccount = new LoanAccount(amount);
         setLoanAccount(loanAccount);
+        AccountOpenFee accountOpenFee = new AccountOpenFee(loanAccount);
+        loanAccount.chargeFee(accountOpenFee);
         return 0;
     }
 }

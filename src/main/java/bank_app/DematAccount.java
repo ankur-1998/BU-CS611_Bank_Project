@@ -21,8 +21,18 @@ public class DematAccount extends Account {
             return 1;
         }
         balance -= amount;
-        WithdrawTransaction withdrawTransaction = new WithdrawTransaction(amount, "Cash Withdraw at ATM", Date.getInstance());
+        WithdrawTransaction withdrawTransaction = new WithdrawTransaction(amount, "Cash Withdraw at ATM", CurDate.getInstance());
         addTransaction(withdrawTransaction);
+        return 0;
+    }
+
+    public int deductStockCost(double amount) {
+        balance -= amount;
+        return 0;
+    }
+
+    public int addStockCost(double amount) {
+        balance += amount;
         return 0;
     }
 
@@ -42,7 +52,7 @@ public class DematAccount extends Account {
         int stockQuantity = stockAsset.getQuantity();
         double stockPrice = stockAsset.getStock().getPrice();
         double transactionAmount = stockQuantity * stockPrice;
-        StockTransaction stockTransaction = new StockTransaction("Buy Stock", transactionAmount, Date.getInstance(), "Bought " + stockQuantity + " shares of " + stockSymbol, stockSymbol, stockQuantity);
+        StockTransaction stockTransaction = new StockTransaction("Buy Stock", transactionAmount, CurDate.getInstance(), "Bought " + stockQuantity + " shares of " + stockSymbol, stockSymbol, stockQuantity);
         addTransaction(stockTransaction);
     }
 
@@ -58,7 +68,7 @@ public class DematAccount extends Account {
             int stockQuantity = stockAsset.getQuantity();
             double stockPrice = stockAsset.getStock().getPrice();
             double transactionAmount = stockQuantity * stockPrice;
-            StockTransaction stockTransaction = new StockTransaction("Sell Stock", transactionAmount, Date.getInstance(), "Sold " + stockQuantity + " shares of " + stockSymbol, stockSymbol, stockQuantity);
+            StockTransaction stockTransaction = new StockTransaction("Sell Stock", transactionAmount, CurDate.getInstance(), "Sold " + stockQuantity + " shares of " + stockSymbol, stockSymbol, stockQuantity);
             addTransaction(stockTransaction);
         }
     }
